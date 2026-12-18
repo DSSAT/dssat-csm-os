@@ -22,6 +22,13 @@ Y        Yes                                                                  IB
 N        No                                                                   IB
 U        Unlimited N                                                          IB
 
+*Simulation/Options/Disease
+@CDE     DESCRIPTION                                                          SO
+Y        Yes                                                                  IB
+N        No                                                                   IB
+!A        Aflatoxin (Peanut)                                                   IB
+!O        Ozone                                                                IB
+
 *Simulation/Options/CO2
 @CDE     DESCRIPTION
 W        Read from weather file
