@@ -27,7 +27,7 @@ U        Unlimited N                                                          IB
 Y        Yes                                                                  IB
 N        No                                                                   IB
 !A        Aflatoxin (Peanut)                                                   IB
-!O        Ozone                                                                IB
+O        Ozone                                                                IB
 
 *Simulation/Options/CO2
 @CDE     DESCRIPTION
