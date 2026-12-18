@@ -691,10 +691,24 @@ C     Send labels and values to OPSUM
           CALL PUT('WEATHER','WSTA',WSTAT)
 
 C         Read in weather file header.
+C         Find the station header and its data line, then read the
+C         daily data headers of this file, as for the first file.
+C         Columns may differ from those of the previous file.
   500     CONTINUE
-          CALL IGNORE(LUNWTH,LINWTH,FOUND,LINE)
-          IF (FOUND == 2) GO TO 500
-          IF (FOUND == 0) CALL ERROR(ERRKEY,-1,WFile,LINWTH)
+          CALL IGNORE2 (LUNWTH, LINWTH, ISECT, LINE)
+          IF (ISECT .EQ. 0) CALL ERROR (ERRKEY,10,WFile,LINWTH)
+          IF (ISECT .NE. 3) GO TO 500
+
+          CALL IGNORE (LUNWTH, LINWTH, ISECT, LINE)
+          IF (ISECT .NE. 1) CALL ERROR (ERRKEY,59,WFile,LINWTH)
+
+          CALL IGNORE2 (LUNWTH, LINWTH, ISECT, LINE)
+          IF (ISECT .NE. 3) CALL ERROR (ERRKEY,10,WFile,LINWTH)
+
+          CALL PARSE_HEADERS(LINE, MAXCOL, HEADER, ICOUNT, COL)
+          IF (ICOUNT .LT. 1) CALL ERROR (ERRKEY,10,WFile,LINWTH)
+          CALL Check_Weather_Headers(
+     &      COL, ICOUNT, FILEWW, HEADER, LINWTH)         !Input
 
           IF (WFile == LastFILEW) THEN
             IF(YRDOY > YRDOY_A(NRecords)) THEN
