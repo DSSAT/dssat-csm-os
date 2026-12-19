@@ -958,6 +958,12 @@ C         Columns may differ from those of the previous file.
 !     COL keeps beginning and ending column for each header
       INTEGER COL(MAXCOL,2), ICOUNT, C1, C2, I
 
+!     Values outside the columns of their header (issue #594)
+      INTEGER, PARAMETER :: MaxOutMsg = 5  !Lines listed per file read
+      CHARACTER*12, PARAMETER :: NumChar = '0123456789.-'
+      CHARACTER*78 MSGO(2*MAXCOL+2)
+      INTEGER NOut, NLinesOut
+
       MULTI  = CONTROL % MULTI
       RNMODE = CONTROL % RNMODE
       RUN    = CONTROL % RUN
@@ -968,6 +974,7 @@ C         Columns may differ from those of the previous file.
 !     LongFile = .FALSE.
       YRDOY_start = CONTROL % YRDOY
       CENTURY = INT(YRSIM / 100000.)
+      NLinesOut = 0
 !-----------------------------------------------------------------------
 !     Begin reading daily weather data
  100  NRecords = 0
@@ -1028,6 +1035,7 @@ C         Columns may differ from those of the previous file.
             RETURN
           ENDIF
 
+          NOut = 2
           DO I = 2, ICOUNT
             C1 = COL(I,1)
             C2 = COL(I,2)
@@ -1081,8 +1089,41 @@ C         Columns may differ from those of the previous file.
               CASE('OZON7')   !Daily 7-hr mean ozone conc, ppb (9am-4pm)
                 READ(LINE(C1:C2),*,IOSTAT=ERR) OZON7
                 IF (ERR .NE. 0 .OR. ISNAN(OZON7)) OZON7 = -99.0
+
+              CASE DEFAULT
+                CYCLE   !Column not read
             END SELECT
+
+!           Check for part of a number just outside columns C1:C2, next
+!           to a value in the field: those characters are not read.
+!           Warning only; the value read is not changed.
+            IF (C1 > 1 .AND. LINE(C1:C1) /= ' ') THEN
+              IF (INDEX(NumChar, LINE(C1-1:C1-1)) > 0) THEN
+                NOut = NOut + 1
+                WRITE(MSGO(NOut),610) TRIM(HEADER(I)), C1, C2, 
+     &            LINE(C1:MIN(C2,C1+11)), LINE(C1-1:C1-1), C1-1
+              ENDIF
+            ENDIF
+            IF (C2 < LEN(LINE) .AND. LINE(C2:C2) /= ' ') THEN
+              IF (INDEX(NumChar, LINE(C2+1:C2+1)) > 0) THEN
+                NOut = NOut + 1
+                WRITE(MSGO(NOut),610) TRIM(HEADER(I)), C1, C2, 
+     &            LINE(C1:MIN(C2,C1+11)), LINE(C2+1:C2+1), C2+1
+              ENDIF
+            ENDIF
+  610       FORMAT(A,", columns",I4," -",I3,': read "',A,'", "',A1,
+     &        '" in column',I4,' not read')
           ENDDO
+
+          IF (NOut > 2) THEN
+            NLinesOut = NLinesOut + 1
+            IF (NLinesOut <= MaxOutMsg) THEN
+              WRITE(MSGO(1),'("Value outside the columns of its ",
+     &          "header in weather file, line",I6,":")') LINWTH
+              WRITE(MSGO(2),'(A)') FILEWW(1:78)
+              CALL WARNING(NOut, ERRKEY, MSGO)
+            ENDIF
+          ENDIF
 
           YRDOYW_SAVE = YRDOYW
           IF(FirstWeatherDate .LE. 0) THEN
@@ -1180,6 +1221,15 @@ C         Columns may differ from those of the previous file.
       ENDDO
       !IF (EOF(LUNWTH)) LastWeatherDay = YRDOYW
       LastRec = 0
+
+      IF (NLinesOut > MaxOutMsg) THEN
+        WRITE(MSGO(1),'("Values outside the columns of their header ",
+     &    "on",I6," lines of weather file")') NLinesOut
+        WRITE(MSGO(2),'(A)') FILEWW(1:78)
+        WRITE(MSGO(3),'("Only the first",I2," lines are listed.")') 
+     &    MaxOutMsg
+        CALL WARNING(3, ERRKEY, MSGO)
+      ENDIF
 
       RETURN
       End Subroutine IpWRec
