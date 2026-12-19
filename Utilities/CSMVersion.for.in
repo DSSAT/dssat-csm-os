@@ -20,6 +20,7 @@
       CHARACTER(len=*), PARAMETER :: VBranch = '-@BRANCH@'
 
 !     Version history:
+!       4.8.6.6   FO 2026-12-18 v4.8.6.6 commit hash: 863e559
 !       4.8.6.5   FO 2026-12-18 v4.8.6.5 commit hash: c6d0b94
 !       4.8.6.4   FO 2026-10-02 v4.8.6.4 commit hash: 3a8e932
 !       4.8.6.3   FO 2026-09-30 v4.8.6.3 commit hash: 4fbcfa7
