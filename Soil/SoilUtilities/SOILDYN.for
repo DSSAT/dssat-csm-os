@@ -1148,11 +1148,29 @@ C  tillage and rainfall kinetic energy
 !             Other soils -- use DUL33
               dDUL_SOM = 0.002208 * dOC - 0.1434 * dBD_SOM 
             ENDIF
-            DUL_SOM(L) = DUL_INIT(L) + dDUL_SOM
+!           chp 2026-09-10 check for unrealistic dDUL_SOM
+            IF (DUL_INIT(L) + dDUL_SOM < LL_INIT(L)) THEN
+              dDUL_SOM = 0.0
+            ELSE
+              DUL_SOM(L) = DUL_INIT(L) + dDUL_SOM
+            ENDIF
+!!           Implement these only after checks on input data
+!            IF (SAT(L) - DUL_SOM(L) < 0.01) THEN
+!              DUL_SOM(L) = SAT(L) - 0.01
+!            ENDIF
 
 !           Lower limit
             dLL_SOM = 0.002228 * dOC + 0.02671 * dBD_SOM
-            LL_SOM(L)  = LL_INIT(L) + dLL_SOM
+!           chp 2026-09-10check for unrealistic dLL_SOM
+            IF (LL_INIT(L) + dLL_SOM < WCR(L)) THEN
+              dLL_SOM = 0.0
+            ELSE
+              LL_SOM(L)  = LL_INIT(L) + dLL_SOM
+            ENDIF
+!!           Implement these only after checks on input data
+!            IF (DUL_SOM(L) - LL_SOM(L) < 0.01) THEN
+!              LL_SOM(L) = DUL_SOM(L) - 0.01
+!            ENDIF
 
 !            IF (L==1) WRITE(1000,*)dOC, dBD_SOM, dLL_SOM, LL_SOM(1)
           ENDIF
@@ -1808,7 +1826,8 @@ c** wdb orig          SUMKEL = SUMKE * EXP(-0.15*MCUMDEP)
       IF (DYNAMIC .EQ. SEASINIT) THEN
 !-----------------------------------------------------------------------
       IF (INDEX('AD',ISWITCH % IDETL) > 0 .AND. ISWITCH % IDETW == 'Y' 
-     &   .AND.  INDEX('YR',ISWITCH % ISWTIL) > 0) THEN
+!    &   .AND.  INDEX('YR',ISWITCH % ISWTIL) > 0) THEN
+     &    ) THEN
         PrintDyn = .TRUE. 
         CALL GETLUN('OUTSOL',DLUN)
 !       Temporary output file for debugging:
@@ -1825,7 +1844,7 @@ c** wdb orig          SUMKEL = SUMKE * EXP(-0.15*MCUMDEP)
        IF (INDEX('FQ',CONTROL%RNMODE) > 0 .AND. CONTROL%RUN /= 1)RETURN
         CALL HEADER(SEASINIT, DLUN, CONTROL % RUN)
         WRITE(DLUN,"(/,
-     &     '@YEAR DOY   DAS   CRAIN  SOLCOV   SUMKE    ROCN   TOTAW',
+     &  '@YEAR DOY   DAS   CRAIN  SOLCOV   SUMKE    ROCN   TOTAW',
      &  '  KECHG1  KECHG2  KECHG3  KECHG4',
      &  '  DLAYR1  DLAYR2  DLAYR3  DLAYR4',
      &  '     BD1     BD2     BD3     BD4',
@@ -1833,7 +1852,8 @@ c** wdb orig          SUMKEL = SUMKE * EXP(-0.15*MCUMDEP)
      &  '   SWCN1   SWCN2   SWCN3   SWCN4',
      &  '    SAT1    SAT2    SAT3    SAT4',
      &  '    DUL1    DUL2    DUL3    DUL4',
-     &  '     LL1     LL2     LL3     LL4')")
+     &  '     LL1     LL2     LL3     LL4',
+     &  '    DML1    DML2    DML3    DML4')")
       ELSE
         PrintDyn = .FALSE.
       ENDIF
@@ -1851,7 +1871,7 @@ c** wdb orig          SUMKEL = SUMKE * EXP(-0.15*MCUMDEP)
         CALL YR_DOY(CONTROL % YRDOY, YEAR, DOY) 
         WRITE(DLUN,'(1X,I4,1X,I3.3,1X,I5,
      &    F8.1,2F8.3,F8.1,F8.2,
-     &    4F8.3,4F8.2,8F8.3,4F8.3,4F8.2,8F8.5)') 
+     &    4F8.3,4F8.2,8F8.3,4F8.3,4F8.2,12F8.5)') 
      &    YEAR, DOY, CONTROL % DAS, CRAIN, SOILCOV, SUMKE, CN, TOTAW, 
      &    KECHGE(1),KECHGE(2),KECHGE(3),KECHGE(4),
      &    DLAYR (1), DLAYR(2), DLAYR(3), DLAYR(4),
@@ -1860,7 +1880,8 @@ c** wdb orig          SUMKEL = SUMKE * EXP(-0.15*MCUMDEP)
      &    SWCN  (1),  SWCN(2),  SWCN(3),  SWCN(4),
      &    SAT   (1),   SAT(2),   SAT(3),   SAT(4),
      &    DUL   (1),   DUL(2),   DUL(3),   DUL(4),
-     &    LL    (1),    LL(2),    LL(3),    LL(4)
+     &    LL    (1),    LL(2),    LL(3),    LL(4),
+     &    DUL(1)-LL(1), DUL(2)-LL(2), DUL(3)-LL(3), DUL(4)-LL(4)
         Print_today =  .FALSE.
       ENDIF
 
