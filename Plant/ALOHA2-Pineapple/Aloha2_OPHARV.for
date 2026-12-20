@@ -355,7 +355,8 @@ C-----------------------------------------------------------------------
          GPSM   = GPP*FRUITS              ! # eyes/m2
          STOVER = BIOMAS*10.0-YIELD       ! Total plant weight except fruit (g/m2)
          !YIELDFresh  = YIELD / Species % FDMC  ! Fresh fruit yield (kg/ha)
-         YIELDFresh  = ((FRTWT*10.0*FRUITS) + (CRWNWT*10.0*FRUITS)) / Species % FDMC  ! Fresh fruit yield (kg/ha)
+         YIELDFresh  = ((FRTWT*10.0*FRUITS) + (CRWNWT*10.0*FRUITS)) /
+     &      Species % FDMC  ! Fresh fruit yield (kg/ha)
          YIELDB = YIELDFresh / 0.8914          ! Fresh fruit yield (lb/acre)
       ENDIF
 

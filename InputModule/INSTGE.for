@@ -8,7 +8,7 @@ C
 C  03/28/1993  GH  Written 
 C  05/28/1993  PWW Header revision and minor changes     
 C  09/23/2002  GH  Added Faba Bean
-C  09/05/2020  JVJ Stages inclusion for Overview.    
+C  09/05/2020  JVJ Stages inclusion for ALOHA2 Overview.    
 C-----------------------------------------------------------------------
 C  INPUT  : CROP
 C

@@ -3,95 +3,71 @@
     "version": "2.0.0",
     "tasks": [
         {
+        //Configure targets
             "label": "dssat-csm: Run DSSAT (without debugging)",
-            "options": {
-                "cwd": "C:\\DSSAT48\\PineApple"
-            },
-            "args": [
-                "C",
-                "DO3S2101.PIX",
-                "1"
-            ],
-            "command": "${workspaceRoot}\\build\\bin\\dscsm048",
-            "type": "shell"
+            "options": { "cwd": "/DSSAT48/Maize"},                   //<- Set execution working directory
+            "args": ["C", "UFGA8201.MZX", "1"],                      //<- Set program's arguments
+            //"args": ["A", "UFGA8201.MZX"],
+            "command": "${workspaceRoot}/build/bin/dscsm048",    //<- Set executable target
+            "type": "shell",
         },
         {
+        //CMake commands to configure and generate the build
             "label": "dssat-csm: CMake DEBUG",
+            //Select the platform
             "windows": {
-                "args": [
-                    "-G",
-                    "MinGW Makefiles",
-                    "-DCMAKE_BUILD_TYPE=DEBUG",
-                    "${workspaceRoot}"
-                ]
-            },
+                "args": ["-G","MinGW Makefiles",      // <- Select windows CMake Generator is responsible for a native build system. Use quotation marks
+                    "-DCMAKE_BUILD_TYPE=DEBUG",         // DEBUG, RELEASE
+                    "${workspaceRoot}"]},
             "osx": {
-                "args": [
-                    "-G",
-                    "Unix Makefiles",
-                    "-DCMAKE_BUILD_TYPE=DEBUG",
-                    "${workspaceRoot}"
-                ]
-            },
+                "args": ["-G","Unix Makefiles",       // <- Select osx CMake Generator is responsible for a native build system. Use quotation marks
+                    "-DCMAKE_BUILD_TYPE=DEBUG",         // DEBUG, RELEASE
+                    "${workspaceRoot}",]},
             "linux": {
-                "args": [
-                    "-G",
-                    "Unix Makefiles",
-                    "-DCMAKE_BUILD_TYPE=DEBUG",
-                    "${workspaceRoot}"
-                ]
-            },
+                "args": ["-G","Unix Makefiles",       // <- Select linux CMake Generator is responsible for a native build system. Use quotation marks
+                    "-DCMAKE_BUILD_TYPE=DEBUG",         // DEBUG, RELEASE
+                    "${workspaceRoot}"]},
             "command": "cmake",
+
             "options": {
                 "cwd": "${workspaceRoot}/build"
             },
-            "type": "shell",
-            "dependsOn": "dssat-csm: create build dir"
+            "type": "shell", 
+            "dependsOn": "dssat-csm: create build dir",           
         },
         {
+        //CMake commands to configure and generate the build
             "label": "dssat-csm: CMake RELEASE",
+            //Select the platform
             "windows": {
-                "args": [
-                    "-G",
-                    "MinGW Makefiles",
-                    "-DCMAKE_BUILD_TYPE=RELEASE",
-                    "${workspaceRoot}"
-                ]
-            },
+                "args": ["-G","MinGW Makefiles",      // <- Select windows CMake Generator is responsible for a native build system. Use quotation marks
+                    "-DCMAKE_BUILD_TYPE=RELEASE",       // DEBUG, RELEASE
+                    "${workspaceRoot}"]},
             "osx": {
-                "args": [
-                    "-G",
-                    "Unix Makefiles",
-                    "-DCMAKE_BUILD_TYPE=RELEASE",
-                    "${workspaceRoot}"
-                ]
-            },
+                "args": ["-G","Unix Makefiles",       // <- Select osx CMake Generator is responsible for a native build system. Use quotation marks
+                    "-DCMAKE_BUILD_TYPE=RELEASE",       // DEBUG, RELEASE
+                    "${workspaceRoot}",]},
             "linux": {
-                "args": [
-                    "-G",
-                    "Unix Makefiles",
-                    "-DCMAKE_BUILD_TYPE=RELEASE",
-                    "${workspaceRoot}"
-                ]
-            },
+                "args": ["-G","Unix Makefiles",       // <- Select linux CMake Generator is responsible for a native build system. Use quotation marks
+                    "-DCMAKE_BUILD_TYPE=RELEASE",       // DEBUG, RELEASE
+                    "${workspaceRoot}"]},
             "command": "cmake",
+
             "options": {
                 "cwd": "${workspaceRoot}/build"
             },
-            "type": "shell",
-            "dependsOn": "dssat-csm: create build dir"
+            "type": "shell", 
+            "dependsOn": "dssat-csm: create build dir",           
         },
+
         {
+        // Generate the executable
             "label": "dssat-csm: Build DEBUG",
-            "windows": {
-                "command": "mingw32-make.exe"
-            },
-            "osx": {
-                "command": "make"
-            },
-            "linux": {
-                "command": "make"
-            },
+            //Select the platform
+            "windows": {"command": "mingw32-make.exe"}, // <- Select windows tool which controls the generation of executables
+            "osx": {"command": "make"},                 // <- Select osx tool which controls the generation of executables
+            "linux": {"command": "make"},               // <- Select linux tool which controls the generation of executables
+            
             "options": {
                 "cwd": "${workspaceRoot}/build"
             },
@@ -100,27 +76,24 @@
             "group": {
                 "kind": "build",
                 "isDefault": true
-            },
-            "problemMatcher": []
+            }        
         },
         {
+        // Generate the executable
             "label": "dssat-csm: Build RELEASE",
-            "windows": {
-                "command": "mingw32-make.exe"
-            },
-            "osx": {
-                "command": "make"
-            },
-            "linux": {
-                "command": "make"
-            },
+            //Select the platform
+            "windows": {"command": "mingw32-make.exe"}, // <- Select windows tool which controls the generation of executables
+            "osx": {"command": "make"},                 // <- Select osx tool which controls the generation of executables
+            "linux": {"command": "make"},               // <- Select linux tool which controls the generation of executables
+            
             "options": {
                 "cwd": "${workspaceRoot}/build"
             },
             "type": "shell",
-            "dependsOn": "dssat-csm: CMake RELEASE"
+            "dependsOn": "dssat-csm: CMake RELEASE",        
         },
         {
+        // Clean the build workspace
             "label": "dssat-csm: clean",
             "type": "shell",
             "options": {
@@ -129,6 +102,7 @@
             "command": "cmake -P distclean.cmake"
         },
         {
+        // Only create build directory
             "label": "dssat-csm: create build dir",
             "type": "shell",
             "command": "cmake",
