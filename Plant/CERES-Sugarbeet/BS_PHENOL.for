@@ -296,7 +296,9 @@
         
 !               Read optional number of cold days paramter. 
 !               Default to CDAY = 15.0 if no value given.
-                IF (C255(86:90) == '     ') THEN
+                ! TBF add check for "."
+                IF (C255(86:90) == '     ' .OR.
+     &              TRIM(ADJUSTL(C255(86:90))) == '.') THEN
                   CDAY = 15
                 ELSE
                   READ(C255(86:90),'(I5)',IOSTAT=ERRNUM) CDAY
