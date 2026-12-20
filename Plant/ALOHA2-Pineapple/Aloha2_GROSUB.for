@@ -1271,19 +1271,23 @@ C-----------------------------------------------------------------------
           
           JTRLDW    = 200.57284063 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -  
      &      774.01981366 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 804.12791119      !y = 200.57284063x2 - 774.01981366x + 804.12791119 R² = 0.4563 
-          JTLFWT    = JTLFWT*EXP((JTRLDW/1000)*(GDDFR/(TMAXGRO/SRADGRO)))
+          JTLFWT = JTLFWT*EXP((JTRLDW/1000)*(GDDFR/(TMAXGRO/SRADGRO)))
 
           JTRBWTDW  = 204.37991743 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
      &      788.67484148 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 816.44955507  !y = 204.37991743x2 - 788.67484148x + 816.44955507 R² = 0.30922162 
-          JTBASLFWT = JTBASLFWT*EXP((JTRBWTDW/1000)*(GDDFR/(TMAXGRO/SRADGRO)))                                                             
+          JTBASLFWT = JTBASLFWT*EXP((JTRBWTDW/1000)*
+     &      (GDDFR/(TMAXGRO/SRADGRO)))                                                             
          
-          JTRSTMWT  = 443.62453629 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
+          JTRSTMWT = 443.62453629*(LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -
      & 1745.81995161 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 1821.34841003   !y = 443.62453629x2 - 1745.81995161x + 1821.34841003 R² = 0.28684196 
-          JTSTMWT   = JTSTMWT*EXP((JTRSTMWT/1000)*(GDDFR/(TMAXGRO/SRADGRO)))
+          JTSTMWT   = JTSTMWT*EXP((JTRSTMWT/1000)*
+     &    (GDDFR/(TMAXGRO/SRADGRO))) 
                
-          JTRGRORT = -380.88231019 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 + 1533.01000755 
-     &  * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 1424.86934789   !y = -380.88231019x2 + 1533.01000755x - 1424.86934789 R² = 0.32845892 
-          GRORT4  = GRORT3*EXP((JTRGRORT/1000)*(GDDFR/(TMAXGRO/SRADGRO)))                                                                                            
+          JTRGRORT = -380.88231019*(LOG(GDDFR/(TMAXGRO/SRADGRO)))**2+
+     &     1533.01000755  * (LOG(GDDFR/(TMAXGRO/SRADGRO)))
+     &      - 1424.86934789   !y = -380.88231019x2 + 1533.01000755x - 1424.86934789 R² = 0.32845892 
+          GRORT4  = GRORT3*EXP((JTRGRORT/1000)*
+     &     (GDDFR/(TMAXGRO/SRADGRO)))                                                                                         
 
              LAI4    = PLTPOP*JTPLA*0.0001
   
