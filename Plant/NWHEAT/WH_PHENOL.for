@@ -563,9 +563,11 @@ C-----------------------------------------------------------------------
                 ENDIF
         
 !               Read optional number of cold days paramter. 
-!               Default to CDAY = 15.0 if no value given.
+!               Default to CDAY = 15 if no value given.
                 ! JG changed column numbers to match updated ecotype file
-                IF (C255(327:331) == '     ') THEN
+                ! TBF add check for "."
+                IF (C255(327:331) == '     ' .OR.
+     &              TRIM(ADJUSTL(C255(327:331))) == '.') THEN
                   CDAY = 15
                 ELSE
                   READ(C255(327:331),'(I5)',IOSTAT=ERRNUM) CDAY
