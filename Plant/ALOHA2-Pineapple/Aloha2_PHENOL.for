@@ -147,7 +147,8 @@ C=======================================================================
       CASE (RATE)
 !-----------------------------------------------------------------
 
-!moved to grosub      XANC   = TANC*100.0               ! Top actual N concentration (g N/g Dry weight)
+!                     Top actual N concentration (g N/g Dry weight)
+!moved to grosub      XANC   = TANC*100.0
 !moved to grosub      APTNUP = STOVN*10.0*PLTPOP
 !from FileX           SDEPTH = 5.0
       
@@ -360,8 +361,10 @@ c           ENDIF
 
           ISTAGE =  13                  
           
-          SUMDTT =  DTT                 ! Cumulative growing degree days set to 0.0 
-          CUMDTT  = 0.0                 ! CUMDTT is also cumulative growing degree days but it is set to 0.0 only at root initiation 
+          SUMDTT =  DTT      ! Cumulative growing degree days set to 0.0
+!         CUMDTT is also cumulative growing degree days but it is set to
+!         0.0 only at root initiation
+          CUMDTT  = 0.0
           TBASE  = 13.0                 
           SUMTMAX= TMAX
           SUMSRAD= SRAD
@@ -649,7 +652,7 @@ c           ENDIF
           ENDIF
           
           STGDOY(ISTAGE) = YRDOY
-          PMDATE = YRDOY                   ! Physiological maturity date PMDATE = YRDOY
+          PMDATE = YRDOY    ! Physiological maturity date PMDATE = YRDOY
 
 !         Ready for next stage
 

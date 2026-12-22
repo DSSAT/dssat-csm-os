@@ -13,8 +13,8 @@
 !  INPUT  : None
 !
 !  LOCAL  : NUF,NDEM,L,L1,THUMN,RNH4U,RNO3U,TRNLOS,TRLV,TOTN,DNG,
-!           TNDEM,RNDEM,ANDEM,DROOTN,DSTOVN,FNH4,FNO3,SMDFR,RFAC,UNO3,UNH4,
-!           XMIN,RNLOSS,XNDEM,FACTOR
+!           TNDEM,RNDEM,ANDEM,DROOTN,DSTOVN,FNH4,FNO3,SMDFR,RFAC,UNO3,
+!           UNH4,XMIN,RNLOSS,XNDEM,FACTOR
 !
 !  OUTPUT : None
 !-----------------------------------------------------------------------
@@ -208,9 +208,9 @@ C-----------------------------------------------------------------------
          IF (RLV(L) > 0.0001) THEN
             L1 = L
 C
-C           The following code was written by JTR to simplify the code for the
-C           generic model and to make the functions more like the water uptake
-C           functions.  Done on June 28, 1994.
+C           The following code was written by JTR to simplify the code
+C           for the generic model and to make the functions more like
+C           the water uptake functions.  Done on June 28, 1994.
 C
 C           New water content dependent factor for uptake and new uptake
 C           methods that work like the soil water uptake  -- JTR 6/94
@@ -243,9 +243,10 @@ C-----------------------------------------------------------------------
          TRNU  = 0.0
       ENDIF
 
-C-------------------------------------------------------------------------
-C     Calculate N uptake in soil layers with roots based on demand (kg/ha)
-C-------------------------------------------------------------------------
+C-----------------------------------------------------------------------
+C     Calculate N uptake in soil layers with roots based on demand
+C     (kg/ha)
+C-----------------------------------------------------------------------
 
       DO L = 1, L1
          UNO3(L) = RNO3U(L)*NUF
@@ -343,9 +344,9 @@ C-----------------------------------------------------------------------
       END SUBROUTINE Aloha2_NUPTAK
 
 
-C--------------------------------------------------------------------------------------------------
+C-----------------------------------------------------------------------
 C                         Define Variables
-C--------------------------------------------------------------------------------------------------
+C-----------------------------------------------------------------------
 
 ! ANDEM       !Crop N demand (kg N/ha)
 ! ANH4        !Total extractable ammonium N in soil profile (kg N/ha)
@@ -355,15 +356,18 @@ C-------------------------------------------------------------------------------
 ! DROOTN      !Daily change in plant root nitrogen content (g N/plant)
 ! DSTOVN      !Daily change in plant stover nitrogen content (g N/plant)
 ! FACTOR      !Ratio of root N uptake to plant N demand
-C  FACTOR : Relative weighting to distribute crop root residues at the beginning
-C           of a simulation
+C  FACTOR : Relative weighting to distribute crop root residues at the
+C           beginning of a simulation
 ! FNH4        !Unitless soil ammonium supply index
 ! FNO3        !Unitless soil nitrate supply index
-! FON(20)     !Fresh organic nitrogen in soil layer L due to root senescence, kg N/ha
-! KG2PPM(20)  !Factor that convergs mg elemental N/kg soil to kg N/ha for soil layer L
+! FON(20)     !Fresh organic nitrogen in soil layer L due to root
+!              senescence, kg N/ha
+! KG2PPM(20)  !Factor that convergs mg elemental N/kg soil to kg N/ha
+!              for soil layer L
 ! L           !Index counter
 ! L1          !Lowest soil layer with roots
-! LL(20)      !Lower limit of plant extractable water for soil layer L, cm3/cm3
+! LL(20)      !Lower limit of plant extractable water for soil layer L,
+!              cm3/cm3
 ! NDEM        !Plant nitrogen demand, g/plant
 ! NH4(20)     !Ammonium in soil layer L, mg elemental N/kg soil
 ! NLAYR       !Number of soil layer
@@ -374,13 +378,15 @@ C           of a simulation
 ! PLTPOP      !Plant population, plants/m2
 ! PTF         !Ratio of above ground biomass to total biomass
 ! RANC        !Root actual N concentration, g N/g root
-! RCNP        !Root critical nitrogen concentration, g N/g root dry weight
-!  RFAC       !Interim variable describing the effects of root length density
-!              on potential N uptake from a layer
+! RCNP        !Root critical nitrogen concentration, g N/g root dry
+!              weight
+!  RFAC       !Interim variable describing the effects of root length
+!              density on potential N uptake from a layer
 ! RLV(20)     !Root length density for soil layer L, cm root/cm2 soil
 ! RNDEM       !Plant root demand for nitrogen (g/plant)
 ! RNH4U(20)   !Potential ammonia uptake from layer L, kg N/ha
-! RNLOSS      !Loss of N from the plant via root exudation in one layer (g N/m2)
+! RNLOSS      !Loss of N from the plant via root exudation in one layer
+!              (g N/m2)
 ! RNO3U(20)   !Potential nitrate uptake from layer L, kg N/ha
 ! ROOTN       !Root nitrogen content, g N/plant
 ! RTWT        !Root weight, g/plant
@@ -390,7 +396,8 @@ C           of a simulation
 ! SNO3(20)    !Nitrate content in soil layer L, kg N/ha
 ! STOVN       !Nitrogen content in stover, g N/plant
 ! STOVWT      !Stover weight (Stem + leaf), g/plant
-! SAT(20)     !Saturated water holding capacity for soil layer L, cm3/cm3
+! SAT(20)     !Saturated water holding capacity for soil layer L,
+!              cm3/cm3
 ! SW(20)      !Soil water content in layer L, cm3 water/cm3 soil
 ! TANC        !Nitrogen content in above ground biomass, decimal
 ! TCNP        !Critical nitrogen concentration in tops, g N/g dry weight

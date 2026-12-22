@@ -113,17 +113,22 @@
      &    'MDAT',    !10 2  maturity date (was 4) 
      &    'HDAT',    !11 3  harvest date (was 2)
      &    'RIBIO',   !12Pineapple biomass at root initiation (was not)
-     &    'RILAI',   !13Pineapple leaf area index at root initiation (was not)
+     &    'RILAI',   !13Pineapple leaf area index at root initiation
+!                       (was not)
      &    'LEBIO',   !14Pineapple biomass at first new leaf (was not)
-     &    'LELAI',   !15Pineapple leaf area index at first new leaf (was not)
+     &    'LELAI',   !15Pineapple leaf area index at first new leaf
+!                       (was not)
      &    'L1BIO',   !16Pineapple biomass at Leaf Cycle 1 (was not)
-     &    'L1LAI',   !17Pineapple leaf area index at Leaf Cycle 1 (was not)
+     &    'L1LAI',   !17Pineapple leaf area index at Leaf Cycle 1
+!                       (was not)
      &    'L1LN',    !18Pineapple leaf number al Leaf Cycle 1 (eas not)
      &    'L2BIO',   !19Pineapple biomass at Leaf Cycle 2 (was not)
-     &    'L2LAI',   !20Pineapple leaf area index at Leaf Cycle 2 (was not)
+     &    'L2LAI',   !20Pineapple leaf area index at Leaf Cycle 2
+!                       (was not)
      &    'L2LN',    !21Pineapple leaf number al Leaf Cycle 2 (eas not)
      &    'L3BIO',   !22Pineapple biomass at Leaf Cycle 3 (was not)
-     &    'L3LAI',   !23Pineapple leaf area index at Leaf Cycle 3 (was not)
+     &    'L3LAI',   !23Pineapple leaf area index at Leaf Cycle 3
+!                       (was not)
      &    'L3LN',    !24Pineapple leaf number al Leaf Cycle 3 (was not)
      &    'FWAH',    !25 4  yield fresh weight, t/ha (was 5) 
      &    'YDWAH',   !26 5  yield dry weight, t/ha (new) 
@@ -147,23 +152,40 @@
 !    &    'VNAM',    !not used - same as CNAM (was 17)
 
      &    4*'    '/ 
-!                                                                                       Old    New 
-! ORIGINAL Aloha2 MODEL OUTPUT:                                           Simul   Meas   FileA  FileA
-! 400 FORMAT (6X, 'FORCING DATE (DAP)             ',2X,I6,7X,I6,/,  !  1 DNR1,   DFLR   FDAT - OK
-!    &        6X, 'HARVEST DATE (DAP)             ',2X,I6,7X,I6,/,  ! 2? DNR3,   PMAT   HDAT - OK
-!    &        6X, 'PHYSIO. MATURITY DATE          ',2X,I6,7X,I6,/,  ! 4? DNR7,   DMAT   MDAT - OK
-!    &        6X, 'FRESH FRUIT YIELD (T/HA)       ',F8.2, 7X,A6,/,  !  5 FYIELD, XGWT   FWAH - OK
-!    &        6X, 'EYE WEIGHT (G)                 ',F8.3, 7X,A6,/,  !  8 EYEWT,  XGWU   EWUM - OK
-!    &        6X, 'EYE PER SQ METER               ',F8.0, 7X,A6,/,  !  7 GPSM,   XNOGR  E#AM - OK
-!    &        6X, 'EYE PER FRUIT                  ',F8.2, 7X,A6,/,  !  9 GPP,    XNOGU  E#UM - OK
-!    &        6X, 'MAX. LAI                       ',F8.2, 7X,A6,/,  ! 12 MAXLAI, XLAM   LAIX - OK
-!    &        6X, 'DRY BIOM @ FORC. (T/HA)        ',F8.2, 7X,A6,/,  ! 10 FBTONS, XCWT   CWAM - BADMF, aerial biomass at forcing, t/ha
-!    &        6X, 'DRY BIOMASS (T/HA)             ',F8.2, 7X,A6,/,  ! 11 PBIOMS, XSWT   BWAM - BADMH, aerial biomass at harvest, t/ha
-!    &        6X, 'DRY VEG. WT. (T/HA)            ',F8.2, 7X,A6,/,  !  6 PVEGWT, XPDW   PWAM - VWATM, veg wt @ maturity, t/ha 
-!    &        6X, 'FRUIT N%                       ',F8.2, 7X,A6,/,  ! 18 XGNP,   XNPS   GN%M - FRN%M, fruit N concentration at maturity, %
-!    &        6X, 'TOT N UPTAKE (KG N/HA)         ',F8.1, 7X,A6,/,  ! 16 TOTNUP, XNTP   CNAM - OK
-!    &        6X, 'VEGETATIVE N UPTAKE            ',F8.1, 7X,A6,/,  ! 17 APTNUP, XNST   SNAM - VNAM, veg N at maturity, kg/ha
-!    &        6X, 'FRUIT N UPTAKE                 ',F8.1, 7X,A6)    ! 15 GNUP,   XNGR   GNAM - FRNAM, fruit N at maturity, kg/ha
+! ORIGINAL Aloha2 MODEL OUTPUT:
+!                    Old    New
+!      Simul   Meas   FileA  FileA
+! 400 FORMAT (6X, 'FORCING DATE (DAP)             ',2X,I6,7X,I6,/,
+!  !  1 DNR1,   DFLR   FDAT - OK
+!    &        6X, 'HARVEST DATE (DAP)             ',2X,I6,7X,I6,/,
+!  ! 2? DNR3,   PMAT   HDAT - OK
+!    &        6X, 'PHYSIO. MATURITY DATE          ',2X,I6,7X,I6,/,
+!  ! 4? DNR7,   DMAT   MDAT - OK
+!    &        6X, 'FRESH FRUIT YIELD (T/HA)       ',F8.2, 7X,A6,/,
+!  !  5 FYIELD, XGWT   FWAH - OK
+!    &        6X, 'EYE WEIGHT (G)                 ',F8.3, 7X,A6,/,
+!  !  8 EYEWT,  XGWU   EWUM - OK
+!    &        6X, 'EYE PER SQ METER               ',F8.0, 7X,A6,/,
+!  !  7 GPSM,   XNOGR  E#AM - OK
+!    &        6X, 'EYE PER FRUIT                  ',F8.2, 7X,A6,/,
+!  !  9 GPP,    XNOGU  E#UM - OK
+!    &        6X, 'MAX. LAI                       ',F8.2, 7X,A6,/,
+!  ! 12 MAXLAI, XLAM   LAIX - OK
+!    &        6X, 'DRY BIOM @ FORC. (T/HA)        ',F8.2, 7X,A6,/,
+!  ! 10 FBTONS, XCWT   CWAM - BADMF, aerial biomass at forcing, t/ha
+!    &        6X, 'DRY BIOMASS (T/HA)             ',F8.2, 7X,A6,/,
+!  ! 11 PBIOMS, XSWT   BWAM - BADMH, aerial biomass at harvest, t/ha
+!    &        6X, 'DRY VEG. WT. (T/HA)            ',F8.2, 7X,A6,/,
+!  !  6 PVEGWT, XPDW   PWAM - VWATM, veg wt @ maturity, t/ha
+!    &        6X, 'FRUIT N%                       ',F8.2, 7X,A6,/,
+!  ! 18 XGNP,   XNPS   GN%M - FRN%M, fruit N concentration at
+!  !                          maturity, %
+!    &        6X, 'TOT N UPTAKE (KG N/HA)         ',F8.1, 7X,A6,/,
+!  ! 16 TOTNUP, XNTP   CNAM - OK
+!    &        6X, 'VEGETATIVE N UPTAKE            ',F8.1, 7X,A6,/,
+!  ! 17 APTNUP, XNST   SNAM - VNAM, veg N at maturity, kg/ha
+!    &        6X, 'FRUIT N UPTAKE                 ',F8.1, 7X,A6)
+!  ! 15 GNUP,   XNGR   GNAM - FRNAM, fruit N at maturity, kg/ha
 
 !***********************************************************************
 !***********************************************************************
@@ -334,7 +356,8 @@
 !      WTNCAN = TOTNUP/10.0
 !      WTNSD  = GNUP  /10.0
 
-!     For now the senesced leaf mass is not tracked, so this will be zero
+!     For now the senesced leaf mass is not tracked, so this will be
+!     zero
       StovSenes = SENESCE % ResWt(0)
 C-----------------------------------------------------------------------
 C     Adjust dates since Pineapple grows after harvest
@@ -349,15 +372,19 @@ C-----------------------------------------------------------------------
 !-----------------------------------------------------------------------
       IF (PLTPOP .GE. 0.0) THEN
          IF (GPP .GT. 0.0) THEN           ! GPP = eyes per fruit
-            EYEWT = (FRTWT+CRWNWT)/GPP    ! Eye weight (g/eye) in MD-2 or fresh fruit pineapple crown is included
+!           Eye weight (g/eye) in MD-2 or fresh fruit pineapple crown is
+!           included
+            EYEWT = (FRTWT+CRWNWT)/GPP
             PEYEWT = EYEWT * 1000.0       ! Eye weight (mg/eye)
          ENDIF
          GPSM   = GPP*FRUITS              ! # eyes/m2
-         STOVER = BIOMAS*10.0-YIELD       ! Total plant weight except fruit (g/m2)
-         !YIELDFresh  = YIELD / Species % FDMC  ! Fresh fruit yield (kg/ha)
+!        Total plant weight except fruit (g/m2)
+         STOVER = BIOMAS*10.0-YIELD
+         ! Fresh fruit yield (kg/ha)
+         !YIELDFresh  = YIELD / Species % FDMC
          YIELDFresh  = ((FRTWT*10.0*FRUITS) + (CRWNWT*10.0*FRUITS)) /
      &      Species % FDMC  ! Fresh fruit yield (kg/ha)
-         YIELDB = YIELDFresh / 0.8914          ! Fresh fruit yield (lb/acre)
+         YIELDB = YIELDFresh / 0.8914      ! Fresh fruit yield (lb/acre)
       ENDIF
 
       SDWT   = YIELD  / 10.0      !g/m2
@@ -370,10 +397,11 @@ C-----------------------------------------------------------------------
 !     CHP 10/17/2017
 !     Oddly, PSDWT = SDWT/GPSM is exactly equal to EYEWT = FRTWT/GPP
 !       Actually, not so odd:
-!       PSDWT = SDWT/GPSM = FRTWT*FRUITS/GPSM = (FRTWT*FRUITS)/(GPP*FRUITS) = FRTWT/GPP = EYEWT
+!       PSDWT = SDWT/GPSM = FRTWT*FRUITS/GPSM
+!             = (FRTWT*FRUITS)/(GPP*FRUITS) = FRTWT/GPP = EYEWT
       PSDWT = 0.0
       IF (GPSM .GT. 0.0 .AND. SDWT  .GE. 0.0) THEN
-         PSDWT = SDWT/GPSM            !Unit weight of eye g/unit = (g/m2) / (#/m2)
+         PSDWT = SDWT/GPSM  !Unit weight of eye g/unit = (g/m2) / (#/m2)
       ENDIF
       
       IF (BIOMAS .GT. 0.0 .AND. YIELD .GE. 0.0 
@@ -699,7 +727,8 @@ C-----------------------------------------------------------------------
           LADAF = -99
         ENDIF
 
-!      WRITE(Simulated(1),'(I8)') RIDAP;         WRITE(Measured(1),'(A8)') TRIM(X(1))    !RIDAP
+!      WRITE(Simulated(1),'(I8)') RIDAP;
+!      WRITE(Measured(1),'(A8)') TRIM(X(1))    !RIDAP
       WRITE(Simulated(2),'(I8)') LEDAP;         
       WRITE(Measured(2),'(A8)') TRIM(X(2))    !LEDAP
       WRITE(Simulated(3),'(I8)') L1DAP;         
@@ -718,9 +747,12 @@ C-----------------------------------------------------------------------
       WRITE(Measured(9),'(A8)') TRIM(X(9))    !DRLA    !LADAF
       WRITE(Simulated(10),'(I8)') DNR7;         
       WRITE(Measured(10),'(I8)') DMAT   !MDAT  
-      !WRITE(Simulated(11),'(I8)') HDAP;         WRITE(Measured(11),'(I8)') DHARV  !HDAT   
-      !WRITE(Simulated(12),'(F8.1)') RIBIO;      WRITE(Measured(12),'(A8)') TRIM(X(12))  !RIBIO
-      !WRITE(Simulated(13),'(F8.2)') RILAI;      WRITE(Measured(13),'(A8)') TRIM(X(13))  !RILAI
+      !WRITE(Simulated(11),'(I8)') HDAP;
+      !WRITE(Measured(11),'(I8)') DHARV  !HDAT
+      !WRITE(Simulated(12),'(F8.1)') RIBIO;
+      !WRITE(Measured(12),'(A8)') TRIM(X(12))  !RIBIO
+      !WRITE(Simulated(13),'(F8.2)') RILAI;
+      !WRITE(Measured(13),'(A8)') TRIM(X(13))  !RILAI
       WRITE(Simulated(14),'(F8.1)') LEBIO;      
       WRITE(Measured(14),'(A8)') TRIM(X(14))  !LEBIO
       WRITE(Simulated(15),'(F8.2)') LELAI;      
@@ -750,29 +782,35 @@ C-----------------------------------------------------------------------
       WRITE(Simulated(27),'(F8.1)') FBTONS                                      
       WRITE(Measured(27),'(A8)') TRIM(X(27))  !BADMF     
       !WRITE(Simulated(28),'(F8.1)') PBIOMS                                        
-      !                                          WRITE(Measured(28),'(A8)') TRIM(X(28)) !BADMH    
-      !WRITE(Simulated(29),'(F8.2)')VWATM;       WRITE(Measured(29),'(A8)') TRIM(X(29)) !VWATM  
+      !WRITE(Measured(28),'(A8)') TRIM(X(28)) !BADMH
+      !WRITE(Simulated(29),'(F8.2)')VWATM;
+      !WRITE(Measured(29),'(A8)') TRIM(X(29)) !VWATM
       WRITE(Simulated(30),'(F8.2)') MAXLAI                                          
       WRITE(Measured(30),'(A8)') TRIM(X(30))  !LAIX     
-      !WRITE(Simulated(31),'(F8.1)') LN;         WRITE(Measured(31),'(A8)') TRIM(X(31))   !L#SM 
+      !WRITE(Simulated(31),'(F8.1)') LN;
+      !WRITE(Measured(31),'(A8)') TRIM(X(31))   !L#SM
       WRITE(Simulated(32),'(F8.3)') HI;         
       WRITE(Measured(32),'(A8)') TRIM(X(32))   !HIAM
       !WRITE(Simulated(33),'(I8)') NINT(GPSM)                                      
-      !                                          WRITE(Measured(33),'(A8)') TRIM(X(33))   !E#AM 
+      !WRITE(Measured(33),'(A8)') TRIM(X(33))   !E#AM
       WRITE(Simulated(34),'(F8.1)') GPP;        
       WRITE(Measured(34),'(A8)') TRIM(X(34))   !E#UM     
       WRITE(Simulated(35),'(F8.3)') EYEWT                                          
       WRITE(Measured(35),'(A8)') TRIM(X(35))   !EWUM    
-!      WRITE(Simulated(36),'(F8.1)')CNAM;        WRITE(Measured(36),'(A8)') TRIM(X(36))   !CNAM
+!      WRITE(Simulated(36),'(F8.1)')CNAM;
+!      WRITE(Measured(36),'(A8)') TRIM(X(36))   !CNAM
   
 !     These aren't calculated - remove from Overview output
-!     WRITE(Simulated(3),'(I8)') -99 ;  WRITE(Measured(3),'(I8)') -99     !PDFT - not used
-!     WRITE(Simulated(14),'(I8)') -99 ; WRITE(Measured(14),'(I8)') -99    !THAM
+!     WRITE(Simulated(3),'(I8)') -99 ;
+!     WRITE(Measured(3),'(I8)') -99     !PDFT - not used
+!     WRITE(Simulated(14),'(I8)') -99 ;
+!     WRITE(Measured(14),'(I8)') -99    !THAM
 !     WRITE(Simulated(15),'(F8.1)') FRNAM
-!                                       WRITE(Measured(15),'(A8)') X(15)  !FRNAM
+!     WRITE(Measured(15),'(A8)') X(15)  !FRNAM
 !     WRITE(Simulated(18),'(F8.1)')FRNpctM
-!                                       WRITE(Measured(18),'(A8)') X(18)  !FRN%M
-!     WRITE(Simulated(16),'(F8.1)')VNAM;WRITE(Measured(16),'(A8)')X(16)   !VNAM
+!     WRITE(Measured(18),'(A8)') X(18)  !FRN%M
+!     WRITE(Simulated(16),'(F8.1)')VNAM;
+!     WRITE(Measured(16),'(A8)')X(16)   !VNAM
 
       ENDIF
 
@@ -788,11 +826,12 @@ C-----------------------------------------------------------------------
       LABEL(4)  = 'CWAM'; VALUE(4)  = BIOMAS*10.
       LABEL(5)  = 'HWAM'; VALUE(5)  = YIELD
       LABEL(6)  = 'HWAH'; VALUE(6)  = HWAH
-!     BWAH multiplied by 10.0 in OPSUM - divide by 10. here to preserve units. (?????)
+!     BWAH multiplied by 10.0 in OPSUM - divide by 10. here to preserve
+!     units. (?????)
       LABEL(7)  = 'BWAH'; VALUE(7)  = BWAH / 10. 
-      LABEL(8)  = 'HWUM'; VALUE(8)  = EYEWT       !unit eye weight g/unit
+      LABEL(8)  = 'HWUM'; VALUE(8)  = EYEWT      !unit eye weight g/unit
       LABEL(9)  = 'H#AM'; VALUE(9)  = GPSM        !# eyes/m2 at maturity
-      LABEL(10) = 'H#UM'; VALUE(10) = GPP         !# eyes/fruit at maturity
+      LABEL(10) = 'H#UM'; VALUE(10) = GPP      !# eyes/fruit at maturity
       LABEL(11) = 'NFXM'; VALUE(11) = 0.0         !WTNFX*10.
       LABEL(12) = 'NUCM'; VALUE(12) = WTNUP*10.
       LABEL(13) = 'CNAM'; VALUE(13) = WTNCAN*10.

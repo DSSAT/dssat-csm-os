@@ -7,9 +7,9 @@
 !   August 1997
 !
 !
-!   Aloha2-Pineapple model developed by Jingbo Zhang and Duane Bartholomew
-!   using some routines of ceres-maize model developed by Ritchie,Kiniry,
-!   Jones,Kneivel,Singh and others in July, 1988. 
+!   Aloha2-Pineapple model developed by Jingbo Zhang and Duane
+!   Bartholomew using some routines of ceres-maize model developed by
+!   Ritchie,Kiniry, Jones,Kneivel,Singh and others in July, 1988.
 !   IBSNAT DSSAT I/O structures adapted from Soygro by C. Zickos
 !   and D. Godwin, ifdc.
 !
@@ -120,26 +120,28 @@ C     Call PHENOLOGY initialization routine
 C-----------------------------------------------------------------------
 
       CALL Aloha2_PHENOL (CONTROL, ISWITCH,
-     &    SW, WEATHER, SOILPROP, YRPLT, SUMDTTGRO, SUMTMAXGRO, SUMTMAX, !Input
+     &    SW, WEATHER, SOILPROP, YRPLT, SUMDTTGRO, SUMTMAXGRO,   !Input
+     &    SUMTMAX,                                               !Input
      &    DTT, EDATE, ISDATE, ISTAGE, MDATE, PMDATE,
      &    DTLC1, DTLC2, DTLC3, 
      &    EDATE5, EDATE6, DTRTINIT, DTFRLF, SUMSRADGRO,    !Output
-     &    SUMSRAD, SUMPARGRO, SUMPAR, STGDOY, SUMDTT, TBASE, TEMPM,     !Output
-     &    XSTAGE)                                                       !Output
+     &    SUMSRAD, SUMPARGRO, SUMPAR, STGDOY, SUMDTT, TBASE,     !Output
+     &    TEMPM, XSTAGE)                                         !Output
 
       CALL Aloha2_GROSUB (CONTROL, ISWITCH, 
-     &    DTT, ISTAGE, NH4, NO3, SOILPROP, SW, SWFAC,                   !Input
-     &    SUMDTT, TBASE, TURFAC, WEATHER, XSTAGE, DAP1, DAP3, DAP5,     !Input
-     &    DAP7, DAP9, DAP13, DAP15, DAP17, DAP19, JTDAP,                !Input
-     &    AGEFAC, BASLFWT, BIOMAS, CRWNWT, EYEWT, FBIOM,                !Output
-     &    MAXLAI, WEATHERFact, TMAXGROF, SRADGROF, FLRWT, FRTWT,        !Output
-     &    FRUITS, GPP, GPSM, GRAINN, GRORT, SUMSRADGRO, SUMSRAD,        !Output
+     &    DTT, ISTAGE, NH4, NO3, SOILPROP, SW, SWFAC,            !Input
+     &    SUMDTT, TBASE, TURFAC, WEATHER, XSTAGE, DAP1, DAP3,    !Input
+     &    DAP5, DAP7, DAP9, DAP13, DAP15, DAP17, DAP19, JTDAP,   !Input
+     &    AGEFAC, BASLFWT, BIOMAS, CRWNWT, EYEWT, FBIOM,         !Output
+     &    MAXLAI, WEATHERFact, TMAXGROF, SRADGROF, FLRWT, FRTWT, !Output
+     &    FRUITS, GPP, GPSM, GRAINN, GRORT, SUMSRADGRO, SUMSRAD, !Output
      &    SRADGRO, SUMPARGRO, SUMPAR, LAI, 
-     &    BIOMAS1, BIOMAS2, BIOMAS3, BIOMAS4, BIOMAS12, BIOMAS13,       !Output
-     &    LFWT, LN, LN2, LN3, LN4, NSTRES, RLV, ROOTN, RTWT, SUMDTTGRO, !Output
-     &    SUMTMAXGRO, SENESCE, SKWT, STMWT, STOVN, STOVWT,  TEMPM,      !Output
-     &    SUMTMAX, TMAXGRO, GDDFR, HIFact, LAI1, LAI2, LAI3, LAI4,      !Output
-     &    LAI13, UNH4, UNO3, WTNUP, WTINITIAL, XGNP, YIELD, JTLAI)      !Output
+     &    BIOMAS1, BIOMAS2, BIOMAS3, BIOMAS4, BIOMAS12,          !Output
+     &    BIOMAS13, LFWT, LN, LN2, LN3, LN4, NSTRES, RLV, ROOTN, !Output
+     &    RTWT, SUMDTTGRO, SUMTMAXGRO, SENESCE, SKWT, STMWT,     !Output
+     &    STOVN, STOVWT,  TEMPM, SUMTMAX, TMAXGRO, GDDFR,        !Output
+     &    HIFact, LAI1, LAI2, LAI3, LAI4, LAI13, UNH4, UNO3,     !Output
+     &    WTNUP, WTINITIAL, XGNP, YIELD, JTLAI)                  !Output
      
       CALL Aloha2_ROOTGR (CONTROL,
      &     CUMDTT, DTT, GRORT, ISTAGE, ISWITCH, NO3, NH4,     !Input
@@ -220,18 +222,19 @@ C-----------------------------------------------------------------------
      &     RLV, RTDEP, RTWT)                                  !Output
 
          CALL Aloha2_GROSUB (CONTROL, ISWITCH, 
-     &    DTT, ISTAGE, NH4, NO3, SOILPROP, SW, SWFAC,                   !Input
-     &    SUMDTT, TBASE, TURFAC, WEATHER, XSTAGE, DAP1, DAP3, DAP5,     !Input
-     &    DAP7, DAP9, DAP13, DAP15, DAP17, DAP19, JTDAP,                !Input
-     &    AGEFAC, BASLFWT, BIOMAS, CRWNWT, EYEWT, FBIOM,                !Output
-     &    MAXLAI, WEATHERFact, TMAXGROF, SRADGROF, FLRWT, FRTWT,        !Output
-     &    FRUITS, GPP, GPSM, GRAINN, GRORT, SUMSRADGRO, SUMSRAD,        !Output
+     &    DTT, ISTAGE, NH4, NO3, SOILPROP, SW, SWFAC,            !Input
+     &    SUMDTT, TBASE, TURFAC, WEATHER, XSTAGE, DAP1, DAP3,    !Input
+     &    DAP5, DAP7, DAP9, DAP13, DAP15, DAP17, DAP19, JTDAP,   !Input
+     &    AGEFAC, BASLFWT, BIOMAS, CRWNWT, EYEWT, FBIOM,         !Output
+     &    MAXLAI, WEATHERFact, TMAXGROF, SRADGROF, FLRWT, FRTWT, !Output
+     &    FRUITS, GPP, GPSM, GRAINN, GRORT, SUMSRADGRO, SUMSRAD, !Output
      &    SRADGRO, SUMPARGRO, SUMPAR, LAI, 
-     &    BIOMAS1, BIOMAS2, BIOMAS3, BIOMAS4, BIOMAS12, BIOMAS13,       !Output
-     &    LFWT, LN, LN2, LN3, LN4, NSTRES, RLV, ROOTN, RTWT, SUMDTTGRO, !Output
-     &    SUMTMAXGRO, SENESCE, SKWT, STMWT, STOVN, STOVWT,  TEMPM,      !Output
-     &    SUMTMAX, TMAXGRO, GDDFR, HIFact, LAI1, LAI2, LAI3, LAI4,      !Output
-     &    LAI13, UNH4, UNO3, WTNUP, WTINITIAL, XGNP, YIELD, JTLAI)      !Output
+     &    BIOMAS1, BIOMAS2, BIOMAS3, BIOMAS4, BIOMAS12,          !Output
+     &    BIOMAS13, LFWT, LN, LN2, LN3, LN4, NSTRES, RLV, ROOTN, !Output
+     &    RTWT, SUMDTTGRO, SUMTMAXGRO, SENESCE, SKWT, STMWT,     !Output
+     &    STOVN, STOVWT,  TEMPM, SUMTMAX, TMAXGRO, GDDFR,        !Output
+     &    HIFact, LAI1, LAI2, LAI3, LAI4, LAI13, UNH4, UNO3,     !Output
+     &    WTNUP, WTINITIAL, XGNP, YIELD, JTLAI)                  !Output
 
          IF (YRDOY .EQ. STGDOY(3)) THEN
             CANNAA = STOVN*PLTPOP
@@ -240,12 +243,13 @@ C-----------------------------------------------------------------------
 
         IF (YRDOY .EQ. YRPLT .OR. ISTAGE .NE. 10) THEN              
             CALL Aloha2_PHENOL (CONTROL, ISWITCH,
-     &    SW, WEATHER, SOILPROP, YRPLT, SUMDTTGRO, SUMTMAXGRO, SUMTMAX, !Input
+     &    SW, WEATHER, SOILPROP, YRPLT, SUMDTTGRO, SUMTMAXGRO,   !Input
+     &    SUMTMAX,                                               !Input
      &    DTT, EDATE, ISDATE, ISTAGE, MDATE, PMDATE,
      &    DTLC1, DTLC2, DTLC3, 
      &    EDATE5, EDATE6, DTRTINIT, DTFRLF, SUMSRADGRO,    !Output
-     &    SUMSRAD, SUMPARGRO, SUMPAR, STGDOY, SUMDTT, TBASE, TEMPM,     !Output
-     &    XSTAGE)
+     &    SUMSRAD, SUMPARGRO, SUMPAR, STGDOY, SUMDTT, TBASE,     !Output
+     &    TEMPM, XSTAGE)                                         !Output
         ENDIF
 
         CUMDTT = CUMDTT + DTT
@@ -262,18 +266,19 @@ C-----------------------------------------------------------------------
      &     RLV, RTDEP, RTWT)                                  !Output
 
         CALL Aloha2_GROSUB (CONTROL, ISWITCH, 
-     &    DTT, ISTAGE, NH4, NO3, SOILPROP, SW, SWFAC,                   !Input
-     &    SUMDTT, TBASE, TURFAC, WEATHER, XSTAGE, DAP1, DAP3, DAP5,     !Input
-     &    DAP7, DAP9, DAP13, DAP15, DAP17, DAP19, JTDAP,                !Input
-     &    AGEFAC, BASLFWT, BIOMAS, CRWNWT, EYEWT, FBIOM,                !Output
-     &    MAXLAI, WEATHERFact, TMAXGROF, SRADGROF, FLRWT, FRTWT,        !Output
-     &    FRUITS, GPP, GPSM, GRAINN, GRORT, SUMSRADGRO, SUMSRAD,        !Output
+     &    DTT, ISTAGE, NH4, NO3, SOILPROP, SW, SWFAC,            !Input
+     &    SUMDTT, TBASE, TURFAC, WEATHER, XSTAGE, DAP1, DAP3,    !Input
+     &    DAP5, DAP7, DAP9, DAP13, DAP15, DAP17, DAP19, JTDAP,   !Input
+     &    AGEFAC, BASLFWT, BIOMAS, CRWNWT, EYEWT, FBIOM,         !Output
+     &    MAXLAI, WEATHERFact, TMAXGROF, SRADGROF, FLRWT, FRTWT, !Output
+     &    FRUITS, GPP, GPSM, GRAINN, GRORT, SUMSRADGRO, SUMSRAD, !Output
      &    SRADGRO, SUMPARGRO, SUMPAR, LAI, 
-     &    BIOMAS1, BIOMAS2, BIOMAS3, BIOMAS4, BIOMAS12, BIOMAS13,       !Output
-     &    LFWT, LN, LN2, LN3, LN4, NSTRES, RLV, ROOTN, RTWT, SUMDTTGRO, !Output
-     &    SUMTMAXGRO, SENESCE, SKWT, STMWT, STOVN, STOVWT,  TEMPM,      !Output
-     &    SUMTMAX, TMAXGRO, GDDFR, HIFact, LAI1, LAI2, LAI3, LAI4,      !Output
-     &    LAI13, UNH4, UNO3, WTNUP, WTINITIAL, XGNP, YIELD, JTLAI)      !Output
+     &    BIOMAS1, BIOMAS2, BIOMAS3, BIOMAS4, BIOMAS12,          !Output
+     &    BIOMAS13, LFWT, LN, LN2, LN3, LN4, NSTRES, RLV, ROOTN, !Output
+     &    RTWT, SUMDTTGRO, SUMTMAXGRO, SENESCE, SKWT, STMWT,     !Output
+     &    STOVN, STOVWT,  TEMPM, SUMTMAX, TMAXGRO, GDDFR,        !Output
+     &    HIFact, LAI1, LAI2, LAI3, LAI4, LAI13, UNH4, UNO3,     !Output
+     &    WTNUP, WTINITIAL, XGNP, YIELD, JTLAI)                  !Output
 
 !=======================================================================
 C        Call daily output subroutine

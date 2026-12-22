@@ -17,18 +17,18 @@
 !                         DEFINITIONS
 !
 !  L,L1   : Loop counter
-!  RLDF() : A root length density factor for soil layer L used to calculate
-!           new root growth distribution - unitless
-!  RLNEW  : New root length to be added to the total root system length -
-!           cm.  root per sq. cm. ground
-!  RNFAC  : Zero to unity factor describing mineral N availability effect on
-!           root growth in Layer L
-!  RNLF   : Intermediate factor used to calculate distribution of new root
-!           growth in the soil - unitless value between 0 and 1
+!  RLDF() : A root length density factor for soil layer L used to
+!           calculate new root growth distribution - unitless
+!  RLNEW  : New root length to be added to the total root system
+!           length - cm.  root per sq. cm. ground
+!  RNFAC  : Zero to unity factor describing mineral N availability
+!           effect on root growth in Layer L
+!  RNLF   : Intermediate factor used to calculate distribution of new
+!           root growth in the soil - unitless value between 0 and 1
 !  SWDF   : Soil water deficit factor for Layer L used to calculate root
 !           growth and water uptake - unitless value between 0 and 1
-!  TRLDF  : An intermediate calculation used to calculate distribution of
-!           new root growth in soil
+!  TRLDF  : An intermediate calculation used to calculate distribution
+!           of new root growth in soil
 !=======================================================================
 
       SUBROUTINE Aloha2_ROOTGR (CONTROL,
@@ -65,7 +65,7 @@
       CASE (RUNINIT, SEASINIT)
 !=======================================================================
       RTWT   =  0.0
-      RTDEP  = PLANTING % SDEPTH               ! Rooting depth = seeding depth (cm)
+      RTDEP  = PLANTING % SDEPTH    ! Rooting depth = seeding depth (cm)
 
       PLTPOP = PLANTING % PLTPOP
       NLAYR  = SOILPROP % NLAYR
@@ -93,12 +93,14 @@
       IF (ISWWAT .NE. 'Y') RETURN
       IF (GRORT < 0.0001) RETURN
 C
-C     The small differences between root length/weight ratios used in earlier
-C     models were insignificant considering the uncertainty of the value
-C     and the uncertainty of loss of assimilate by exudation and respiration.
-C     A compromise value of 0.98 was choosen for all crops.
+C     The small differences between root length/weight ratios used in
+C     earlier models were insignificant considering the uncertainty of
+C     the value and the uncertainty of loss of assimilate by exudation
+C     and respiration. A compromise value of 0.98 was choosen for all
+C     crops.
 C
-      RLNEW  = GRORT * SPECIES % RLWR * PLTPOP              ! Read in from species value
+!     Read in from species value
+      RLNEW  = GRORT * SPECIES % RLWR * PLTPOP
 
       CUMDEP = 0.0
       RNFAC  = 1.0
@@ -118,8 +120,9 @@ C
             SWDF = 1.0
           ENDIF
 C
-C         Made all crops so that RNFAC is constrained between 0.01 and 1.0;
-C         on page 94 of Jones & Kiniry book the minimum is 0.01. - WTB
+C         Made all crops so that RNFAC is constrained between 0.01 and
+C         1.0; on page 94 of Jones & Kiniry book the minimum is
+C         0.01. - WTB
 C
           IF (ISWITCH % ISWNIT .NE. 'N') THEN
             RNFAC = 1.0 - (1.17*EXP(-0.15*(NO3(L)+NH4(L))))
@@ -131,15 +134,16 @@ C
 
       L1 = L
 C
-C     The following changes were made to simplify the code and make the model
-C     more generic. It also takes into account some newer data provided by
-C     Julio Dardenelli of Argentina.  For the first time the ceres model
-C     restricts the rate of downward movement of roots with the soil property
-C     -- root weighting factor -- to account for greater difficulty in growing
-C     downward in hard soil. Changes made by JTR 6/16/94.
+C     The following changes were made to simplify the code and make the
+C     model more generic. It also takes into account some newer data
+C     provided by Julio Dardenelli of Argentina.  For the first time the
+C     ceres model restricts the rate of downward movement of roots with
+C     the soil property -- root weighting factor -- to account for
+C     greater difficulty in growing downward in hard soil. Changes made
+C     by JTR 6/16/94.
 C
       DEPFAC = SQRT(SOILPROP % WR(L) * AMIN1(SWFAC * 2.0, SWDF))
-      IF (CUMDTT .LT. 275.0) THEN                                ! JTR 6/17/94
+      IF (CUMDTT .LT. 275.0) THEN                          ! JTR 6/17/94
          RTDEP = RTDEP + DTT * 0.1 * DEPFAC
        ELSE
          RTDEP = RTDEP + DTT * 0.2 * DEPFAC

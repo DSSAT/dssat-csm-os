@@ -33,33 +33,36 @@
 !  NPOOL2 : Root N available for translocation to grain (g/plant)
 !  NSDR   : Plant N supply/demand ratio used to modify grain N content
 !  NSINK  : Demand for N associated with grain filling (g/plant/day)
-!  PAR    : Daily photosynthetically active radiation, calculated as half
-!           the solar radiation - MJ/square metre
+!  PAR    : Daily photosynthetically active radiation, calculated as
+!           half the solar radiation - MJ/square metre
 !  PC     :
 !  PCARB  : Daily amount of carbon fixed - g
-!  PLAS   : The rate of senescence of leaf area on one plant - sq. cm/day
-!  PRFT   : Photosynthetic reduction factor for low and high temperatures
+!  PLAS   : The rate of senescence of leaf area on one plant
+!           - sq. cm/day
+!  PRFT   : Photosynthetic reduction factor for low and high
+!           temperatures
 !  RGFILL : Rate of grain fill - mg/day
 !  RMNC   : Root minimum nitrogen concentration (g N/g root dry weight)
-!  TI     : Fraction of a phyllochron interval which occurred as a fraction
-!           of todays daily thermal time
+!  TI     : Fraction of a phyllochron interval which occurred as a
+!           fraction of todays daily thermal time
 !  TNLAB  :
 !  TTMP   :
 !=======================================================================
 
-      SUBROUTINE Aloha2_GROSUB (CONTROL, ISWITCH,                           ! Input
-     &    DTT, ISTAGE, NH4, NO3, SOILPROP, SW, SWFAC,                       ! Input
-     &    SUMDTT, TBASE, TURFAC, WEATHER, XSTAGE, DAP1, DAP3, DAP5,         ! Input
-     &    DAP7, DAP9, DAP13, DAP15, DAP17, DAP19, JTDAP,                    ! Input
-     &    AGEFAC, BASLFWT, BIOMAS, CRWNWT, EYEWT, FBIOM, MAXLAI,            ! Output
-     &    WEATHERFact, TMAXGROF, SRADGROF,                                  ! Output
-     &    FLRWT, FRTWT, FRUITS, GPP, GPSM, GRAINN, JTGRORT, SUMSRADGRO,     ! Output
-     &    SUMSRAD, SRADGRO, SUMPARGRO, SUMPAR, LAI,                         ! Output
+      SUBROUTINE Aloha2_GROSUB (CONTROL, ISWITCH,               ! Input
+     &    DTT, ISTAGE, NH4, NO3, SOILPROP, SW, SWFAC,           ! Input
+     &    SUMDTT, TBASE, TURFAC, WEATHER, XSTAGE, DAP1, DAP3,   ! Input
+     &    DAP5, DAP7, DAP9, DAP13, DAP15, DAP17, DAP19, JTDAP,  ! Input
+     &    AGEFAC, BASLFWT, BIOMAS, CRWNWT, EYEWT, FBIOM,        ! Output
+     &    MAXLAI, WEATHERFact, TMAXGROF, SRADGROF,              ! Output
+     &    FLRWT, FRTWT, FRUITS, GPP, GPSM, GRAINN, JTGRORT,     ! Output
+     &    SUMSRADGRO, SUMSRAD, SRADGRO, SUMPARGRO, SUMPAR, LAI, ! Output
      &    BIOMAS1, BIOMAS2, BIOMAS3, BIOMAS4, BIOMAS12, BIOMAS13,
-     &    LFWT, LN, LN2, LN3, LN4, NSTRES, RLV, ROOTN, RTWT, SUMDTTGRO,     ! Output
-     &    SUMTMAXGRO, SENESCE, SKWT, STMWT, STOVN, STOVWT,  TEMPM,          ! Output
-     &    SUMTMAX, TMAXGRO, GDDFR, HIFact, LAI1, LAI2, LAI3, LAI4,          ! Output
-     &    LAI13, UNH4, UNO3, WTNUP, WTINITIAL, XGNP, YIELD, JTLAI)          ! Output
+     &    LFWT, LN, LN2, LN3, LN4, NSTRES, RLV, ROOTN, RTWT,    ! Output
+     &    SUMDTTGRO, SUMTMAXGRO, SENESCE, SKWT, STMWT, STOVN,   ! Output
+     &    STOVWT,  TEMPM, SUMTMAX, TMAXGRO, GDDFR, HIFact,      ! Output
+     &    LAI1, LAI2, LAI3, LAI4, LAI13, UNH4, UNO3, WTNUP,     ! Output
+     &    WTINITIAL, XGNP, YIELD, JTLAI)                        ! Output
 
       USE Aloha2_mod
       USE Interface_SenLig_Ceres
@@ -335,8 +338,10 @@
 
        Yieldfact =  EXP(-TEMPAd*(TEMPAd/20000))
 
-      !HIFact = Yieldfact !0.935 + ((0.082*EXP(0.1*TEMPM))/(20))  !factor fruit
-      YIELD = Yieldfact * 0.0520 !0.065 + ((0.082*EXP(0.1*TEMPM))/(20))  !Factor crown
+      !factor fruit
+      !HIFact = Yieldfact !0.935 + ((0.082*EXP(0.1*TEMPM))/(20))
+      !Factor crown
+      YIELD = Yieldfact * 0.0520 !0.065 + ((0.082*EXP(0.1*TEMPM))/(20))
       PAR   = 0.5*SRAD
       Y1    = EXP(-LIFAC*LAI)                       ! Beer's law
       
@@ -360,9 +365,13 @@
       SELECT CASE (ISTAGE)
         CASE (1,2,3,4,11,12,13)                      
           IF (TEMPM .LE. 20.0) THEN
-             PRFT = 1.0-0.015*(TEMPM-25.0)**2    !  PRFT   : Photosynthetic reduction factor for low and high temperatures
+!            PRFT   : Photosynthetic reduction factor for low and high
+!                     temperatures
+             PRFT = 1.0-0.015*(TEMPM-25.0)**2
            ELSEIF (TEMPM .LE. 25.0) THEN
-             PRFT = 1.0-0.001*(TEMPM-25.0)**2    !  PRFT   : Photosynthetic reduction factor for low and high temperatures
+!            PRFT   : Photosynthetic reduction factor for low and high
+!                     temperatures
+             PRFT = 1.0-0.001*(TEMPM-25.0)**2
            ELSEIF (TEMPM .LT. 29.0) THEN
              PRFT = 1.0-0.056*(TEMPM-25.0)**2
            ELSE
@@ -370,7 +379,9 @@
           ENDIF
         CASE (5,6,7,8,9,10)                                   
           IF (TEMPM .LE. 20.0) THEN
-             PRFT = 1.0-0.190*(TEMPM-20.0)**2    !  PRFT   : Photosynthetic reduction factor for low and high temperatures
+!            PRFT   : Photosynthetic reduction factor for low and high
+!                     temperatures
+             PRFT = 1.0-0.190*(TEMPM-20.0)**2
            ELSEIF (TEMPM .LT. 25.0) THEN
              PRFT = 1.0-0.005*(TEMPM-25.0)**2
            ELSEIF (TEMPM .LT. 29.0) THEN
@@ -403,12 +414,13 @@
       ENDIF
       DTT = AMAX1 (DTT,0.0)
       
-!----------------------------------------------------------------- Leaf Number modification
+!---------------------------------------------- Leaf Number modification
       IF (ISTAGE .LE. 4 .OR. ISTAGE .EQ. 13) THEN                                   
 !                                                                 
 !        Calculate leaf emergence                                 
 !         
-        ! PC Used to compute fraction of phyllochron interval occurring today
+        ! PC Used to compute fraction of phyllochron interval occurring
+        ! today
          IF (XN .LE. 13.0) THEN                                               
             PC = 1.0 - (PHINT*0.0001)*CUMPH                   
             
@@ -424,8 +436,8 @@
                ENDIF
                ENDIF
 !         
-!        TI is the fraction of leaf emerged for a day.  It is calculated from
-!        the following equations
+!        TI is the fraction of leaf emerged for a day.  It is calculated
+!        from the following equations
 !        
 !        Correcting water stress effect and effect due to shading.
 !                                                            
@@ -458,7 +470,8 @@
                   ENDIF     
                   
           
-          IF (ISTAGE .EQ. 5 .OR. TMIN .LE. TBASE) THEN     !This stage is forcing therefore no more leaves are produced.
+!         This stage is forcing therefore no more leaves are produced.
+          IF (ISTAGE .EQ. 5 .OR. TMIN .LE. TBASE) THEN
            TI = 0.0    
            ENDIF
          ENDIF
@@ -864,8 +877,9 @@ c ----------------------------------------------------------------
 !     Pgrort is potential root growth
       PGRORT = PCARB*JTGRORT/CARBO       
 !    
-!     Calculation of zero-to-unity factors for leaf senescence due to drought
-!     stress (SLFW), competition for light (SLFC), and low temperature (SLFT).
+!     Calculation of zero-to-unity factors for leaf senescence due to
+!     drought stress (SLFW), competition for light (SLFC), and low
+!     temperature (SLFT).
 !    
  2400 SLFW = 1.0
       SLFN = 0.95+0.05*AGEFAC
@@ -888,7 +902,8 @@ c ----------------------------------------------------------------
          ICOLD = ICOLD + 1
       ENDIF
 !      
-!     Leaf area senescence on a day (PLAS) and LAI is calculated for stage 1 to 5
+!     Leaf area senescence on a day (PLAS) and LAI is calculated for
+!     stage 1 to 5
 !      
       SLFT  = AMAX1 (SLFT,0.0)
       PLAS  = (PLA-SENLA)*(1.0-AMIN1(SLFW,SLFC,SLFT))
@@ -913,13 +928,14 @@ c ----------------------------------------------------------------
          ENDIF
       ENDIF
 !      
-!     Half JTGRORT is used for respiration and 0.5% of root is lost due to senescence
+!     Half JTGRORT is used for respiration and 0.5% of root is lost due
+!     to senescence
 !      
       RTWT = RTWT + 0.45*JTGRORT - 0.0025*RTWT
 !      
-!     Finally, total biomass per unit area (BIOMAS g/m2), total plant weight,
-!     Total plant dry weight per hectare (DM kg/ha) and Plant top fraction
-!     (PTF) are calculated
+!     Finally, total biomass per unit area (BIOMAS g/m2), total plant
+!     weight, Total plant dry weight per hectare (DM kg/ha) and Plant
+!     top fraction (PTF) are calculated
 !      
 !     When fruit development starts, the fruit population (FRUITS) is
 !       less than the plant population (PLTPOP). Need to differentiate
@@ -934,7 +950,8 @@ c ----------------------------------------------------------------
         BIOMAS   = (LFWT + STMWT + BASLFWT + SKWT)*PLTPOP 
      &                + (FLRWT * FRUITS)
       CASE DEFAULT
-        BIOMAS   = (LFWT + STMWT + FLRWT + BASLFWT + SKWT)*PLTPOP ! It is BIOMAS at forcing.
+!       It is BIOMAS at forcing.
+        BIOMAS   = (LFWT + STMWT + FLRWT + BASLFWT + SKWT)*PLTPOP
       END SELECT 
 
       TOTPLTWT =  LFWT + STMWT + FLRWT + BASLFWT + SKWT
@@ -965,8 +982,8 @@ C-----------------------------------------------------------------------
 !-----------------------------------------------------------------------
       ELSEIF (DYNAMIC.EQ.INTEGR) THEN
 !=======================================================================
-!     This code used to be in PhaseI subroutine. Put here to make timing match 
-!     with old code.
+!     This code used to be in PhaseI subroutine. Put here to make timing
+!     match with old code.
 !     Some of the code was removed to other subroutines.
       IF (ISTAGE /= ISTAGE_old) THEN
         ISTAGE_OLD = ISTAGE
@@ -983,35 +1000,44 @@ C-----------------------------------------------------------------------
           
           IF (WTINITIAL .LE. 61.0) THEN                               ! 
                                                    ! 
+!         y = -0.18039357x2 + 2.60612446x + 0.11938255 R² = 0.9802
           PLA        = EXP(-0.18039357 * (LOG(WTINITIAL))**2 +
-     &      2.60612446 * (LOG(WTINITIAL)) + 0.11938255) ! y = -0.18039357x2 + 2.60612446x + 0.11938255 R² = 0.9802 
+     &      2.60612446 * (LOG(WTINITIAL)) + 0.11938255)
           JTPLA      = PLA
           LAI        = PLTPOP*PLA*0.0001     !         
+!         y = -0.13682972x2 + 2.27562675x - 3.34521207 R² = 0.9844
           LFWT       = EXP(-0.13682972 * (LOG(WTINITIAL))**2 +
-     &      2.27562675  * (LOG(WTINITIAL)) - 3.34521207)  ! y = -0.13682972x2 + 2.27562675x - 3.34521207 R² = 0.9844 
+     &      2.27562675  * (LOG(WTINITIAL)) - 3.34521207)
           JTLFWT     = LFWT 
+!         y = 0.247306x2 - 1.189199x + 3.244101R² R² = 0.6950
           BASLFWT    = EXP(0.247306 * (LOG(WTINITIAL))**2 - 1.189199 
-     &      * (LOG(WTINITIAL)) + 3.244101)  ! y = 0.247306x2 - 1.189199x + 3.244101R² R² = 0.6950 
+     &      * (LOG(WTINITIAL)) + 3.244101)
           JTBASLFWT  = BASLFWT 
+!         y = 0.74674847x2 - 4.79095024x + 8.93546032 R² = 0.9032
           STMWT      = EXP(0.74674847 * (LOG(WTINITIAL))**2 - 
-     &     4.79095024 * (LOG(WTINITIAL)) + 8.93546032)  ! y = 0.74674847x2 - 4.79095024x + 8.93546032 R² = 0.9032 
+     &     4.79095024 * (LOG(WTINITIAL)) + 8.93546032)
           JTSTMWT    = STMWT
           STOVWT     = WTINITIAL
           
           ELSE
                                                    ! 
+!         y = -11.36267709x2 + 96.88737658x - 198.54329897 R² = 0.2313
           PLA        = EXP(-11.36267709 * (LOG(WTINITIAL))**2 +  
-     &      96.88737658* (LOG(WTINITIAL)) - 198.54329897) ! y = -11.36267709x2 + 96.88737658x - 198.54329897 R² = 0.2313 
+     &      96.88737658* (LOG(WTINITIAL)) - 198.54329897)
           JTPLA      = PLA
           LAI        = PLTPOP*PLA*0.0001     !         
+!         y = -35.88863437x2 + 305.89682709x - 647.87752188 R² = 0.9516
           LFWT       = EXP(-35.88863437 * (LOG(WTINITIAL))**2 + 
-     &      305.89682709 * (LOG(WTINITIAL)) - 647.87752188)  ! y = -35.88863437x2 + 305.89682709x - 647.87752188 R² = 0.9516 
+     &      305.89682709 * (LOG(WTINITIAL)) - 647.87752188)
           JTLFWT     = LFWT 
+!         y = 106.46751403x2 - 904.07142367x + 1921.62542892
+!             R² = 0.9348
           BASLFWT    = EXP(106.46751403 * (LOG(WTINITIAL))**2 - 
-     &      904.07142367 * (LOG(WTINITIAL)) + 1921.62542892)  ! y = 106.46751403x2 - 904.07142367x + 1921.62542892 R² = 0.9348 
+     &      904.07142367 * (LOG(WTINITIAL)) + 1921.62542892)
           JTBASLFWT  = BASLFWT 
+!         y = 66.59416831x2 - 564.70708020x + 1198.91190261 R² = 0.9816
           STMWT      = EXP(66.59416831 * (LOG(WTINITIAL))**2 - 
-     &      564.70708020 * (LOG(WTINITIAL)) + 1198.91190261)  ! y = 66.59416831x2 - 564.70708020x + 1198.91190261 R² = 0.9816 
+     &      564.70708020 * (LOG(WTINITIAL)) + 1198.91190261)
           JTSTMWT    = STMWT
           STOVWT     = WTINITIAL
           
@@ -1049,20 +1075,24 @@ C-----------------------------------------------------------------------
           ADJSRAD13 = (SUMSRADGRO - SUMSRAD)
 
 
+!        y = 0.01289488x2 - 0.02086888x + 0.00524122 R² = 0.8379
          JTRLAE    = 0.01289488 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -  
-     &     0.02086888 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 0.00524122     !y = 0.01289488x2 - 0.02086888x + 0.00524122 R² = 0.8379  
+     &     0.02086888 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 0.00524122
          PLA13     = JTPLA*EXP(JTRLAE*(DAP1))                  
          
+!        y = 16.64364072x2 - 32.63404677x + 13.62813905 R² = 0.6795
          JTRLDW    = 16.64364072 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &     32.63404677 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 13.62813905     !y = 16.64364072x2 - 32.63404677x + 13.62813905 R² = 0.6795 
+     &     32.63404677 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 13.62813905
          LFWT13    = JTLFWT*EXP((JTRLDW/1000)*(DAP1)) 
           
+!        y = 81.57054008x2 - 339.67610159x + 350.05047327 R² = 0.5642
          JTRBWTDW  = 81.57054008 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &     339.67610159 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 350.05047327   !y = 81.57054008x2 - 339.67610159x + 350.05047327 R² = 0.5642 
+     &     339.67610159 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 350.05047327
          BASLFWT13 = JTBASLFWT
      &    *EXP((JTRBWTDW/1000)*(GDDFR/(TMAXGRO/SRADGRO)))    
+!        y = -24.00888219x2 + 80.30332258x - 42.97510499 R² = 0.1005
          RSTMWT13  = -24.00888219 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 + 
-     &     80.30332258 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 42.97510499   !y = -24.00888219x2 + 80.30332258x - 42.97510499 R² = 0.1005 
+     &     80.30332258 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 42.97510499
          STMWT13   = JTSTMWT*EXP((RSTMWT13/1000)*(DAP1))
           
          JTLAI    = PLTPOP*PLA13*0.0001
@@ -1112,28 +1142,34 @@ C-----------------------------------------------------------------------
           TMAXGRO = (ADJTMAX13 + ADJTMAX)/(DAP3+DAP1)
           SRADGRO = (ADJSRAD13 + ADJSRAD1)/(DAP3+DAP1)
           
-          SEEDQLY = ((1-(JTBASLFWT/JTLFWT))*1.3) !  Seed quality adjusts JTLFWT
+!         Seed quality adjusts JTLFWT
+          SEEDQLY = ((1-(JTBASLFWT/JTLFWT))*1.3)
          
          
+!         y = 0.01341697x2 - 0.02224724x + 0.00607536 R² = 0.8349
           JTRLAE    = 0.01341697 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -
-     &      0.02224724 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 0.00607536     !y = 0.01341697x2 - 0.02224724x + 0.00607536 R² = 0.8349  
+     &      0.02224724 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 0.00607536
           JTPLA     = JTPLA*EXP(JTRLAE*(DAP3+DAP1))                                                                                  
          
+!         y = 16.64364072x2 - 32.63404677x + 13.62813905 R² = 0.6795
           JTRLDW    = 16.64364072 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &     32.63404677 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 13.62813905  !y = 16.64364072x2 - 32.63404677x + 13.62813905 R² = 0.6795 
+     &     32.63404677 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 13.62813905
           JTLFWT    = JTLFWT*EXP((JTRLDW/1000)*(DAP3+DAP1))/SEEDQLY
         
+!         y = 81.57054008x2 - 339.67610159x + 350.05047327 R² = 0.5642
           JTRBWTDW  = 81.57054008 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &     339.67610159 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 350.05047327   !y = 81.57054008x2 - 339.67610159x + 350.05047327 R² = 0.5642 
+     &     339.67610159 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 350.05047327
           JTBASLFWT = JTBASLFWT
      &    *EXP((JTRBWTDW/1000)*(GDDFR/(TMAXGRO/SRADGRO)))/SEEDQLY
          
+!         y = -39.90744022x2 + 129.64536249x - 69.90080305 R² = 0.1494
           JTRSTMWT  = -39.90744022 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 + 
-     &     129.64536249 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 69.90080305   !y = -39.90744022x2 + 129.64536249x - 69.90080305 R² = 0.1494 
+     &     129.64536249 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 69.90080305
           JTSTMWT   = JTSTMWT*EXP((JTRSTMWT/1000)*(DAP3+DAP1))/SEEDQLY                                                                 
          
+!         y = 110.22488765x2 - 72.34063846x + 94.37884405 R² = 0.8617
           JTRGRORT = 110.22488765 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &     72.34063846 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 94.37884405   !y = 110.22488765x2 - 72.34063846x + 94.37884405 R² = 0.8617  
+     &     72.34063846 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 94.37884405
           GRORT1  = GRORTI*EXP((JTRGRORT/1000)*(DAP3+DAP1))
          
           JTLAI    = PLTPOP*JTPLA*0.0001
@@ -1160,26 +1196,34 @@ C-----------------------------------------------------------------------
           TMAXGRO = (SUMTMAXGRO - SUMTMAX)/(DAP5)
           SRADGRO = (SUMSRADGRO - SUMSRAD)/(DAP5)
    
+!         y = -0.00042225x2 + 0.00730812x - 0.00551540 R² = 0.8942
           JTRLAE    = -0.00042225*(LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 + 
-     &      0.00730812 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 0.00551540     !y = -0.00042225x2 + 0.00730812x - 0.00551540 R² = 0.8942  
+     &      0.00730812 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 0.00551540
           JTPLA     = JTPLA*EXP(JTRLAE*(DAP5))                                                                                                                                                                                                                                      
              
+!         y = 0.56659753x2 + 4.55511443x - 2.97791272 R² = 0.8372
           JTRLDW    = 0.56659753*(LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 + 
-     &     4.55511443 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 2.97791272     !y = 0.56659753x2 + 4.55511443x - 2.97791272 R² = 0.8372 
+     &     4.55511443 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 2.97791272
           JTLFWT    = JTLFWT*EXP((JTRLDW/1000)*(DAP5))                                                                                   
          
-          JTRBWTDW  = 265.95155057*(LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &     1019.47038606  * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 1044.29203812   !y = 265.95155057x2 - 1019.47038606x + 1044.29203812 R² = 0.9186 (used without ZIP1) 
+!         y = 265.95155057x2 - 1019.47038606x + 1044.29203812
+!             R² = 0.9186 (used without ZIP1)
+          JTRBWTDW  = 265.95155057*(LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -
+     &     1019.47038606  * (LOG(GDDFR/(TMAXGRO/SRADGRO)))
+     &     + 1044.29203812
           JTBASLFWT = JTBASLFWT*EXP((JTRBWTDW/1000)*
      &     (GDDFR/(TMAXGRO/SRADGRO)))                                                             
          
+!         y = 252.16180637x2 - 1189.05973879x + 1451.11634867
+!             R² = 0.8903
           JTRSTMWT  = 252.16180637*(LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -  
-     &    1189.05973879 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 1451.11634867   !y = 252.16180637x2 - 1189.05973879x + 1451.11634867 R² = 0.8903 
+     &    1189.05973879 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 1451.11634867
           JTSTMWT   = JTSTMWT *
      &     EXP((JTRSTMWT/1000)*(GDDFR/(TMAXGRO/SRADGRO)))                                                                
 
+!         y = 3.41064008x2 + 20.16657317x - 8.25952711 R² = 0.8636
           JTRGRORT = 3.41064008 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 +  
-     &     20.16657317 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 8.25952711   !y = 3.41064008x2 + 20.16657317x - 8.25952711 R² = 0.8636  
+     &     20.16657317 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) - 8.25952711
          
           GRORT2  = GRORT1*EXP((JTRGRORT/1000)*(DAP5))                                                                                             
 
@@ -1212,27 +1256,36 @@ C-----------------------------------------------------------------------
           SRADGRO = (SUMSRADGRO - SUMSRAD)/(DAP7)
           
           
+!         y = 0.42242459x2 - 1.70953080x + 1.80173219 R² = 0.57828588
           JTRLAE    = 0.42242459 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &      1.70953080 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))  + 1.80173219     !y = 0.42242459x2 - 1.70953080x + 1.80173219 R² = 0.57828588  
+     &      1.70953080 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))  + 1.80173219
           JTPLA     = JTPLA*EXP(JTRLAE*(GDDFR/(TMAXGRO/SRADGRO)))                                                                                         
              
+!         y = 321.20939543x2 - 1369.37265384x + 1536.95773441
+!             R² = 0.7055
           JTRLDW    = 321.20939543 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &  1369.37265384 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 1536.95773441      !y = 321.20939543x2 - 1369.37265384x + 1536.95773441 R² = 0.7055 
+     &  1369.37265384 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 1536.95773441
           JTLFWT    = JTLFWT*EXP((JTRLDW/1000)*
      &      (GDDFR/(TMAXGRO/SRADGRO)))                                                                               
          
+!         y = -81.06861974x2 + 184.67892539x + 53.80929308
+!             R² = 0.90920630
           JTRBWTDW  = -81.06861974 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 + 
-     &  184.67892539 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 53.80929308  !y = -81.06861974x2 + 184.67892539x + 53.80929308 R² = 0.90920630 
+     &  184.67892539 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 53.80929308
           JTBASLFWT = JTBASLFWT*EXP((JTRBWTDW/1000)*
      &      (GDDFR/(TMAXGRO/SRADGRO)))                                                             
          
-          JTRSTMWT  = 1286.19102531 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &  4995.56061201 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 4932.93231043   !y = 1286.19102531x2 - 4995.56061201x + 4932.93231043 R² = 0.74936713 
+!         y = 1286.19102531x2 - 4995.56061201x + 4932.93231043
+!             R² = 0.74936713
+          JTRSTMWT  = 1286.19102531 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2
+     &  - 4995.56061201 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 4932.93231043
           JTSTMWT   = JTSTMWT*EXP((JTRSTMWT/1000)*
      &      (GDDFR/(TMAXGRO/SRADGRO)))                                                                
 
+!         y = 1946.55069451x2 - 7623.83657710x + 7519.46534541
+!             R² = 0.5264
           JTRGRORT = 1946.55069451 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -  
-     &  7623.83657710 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 7519.46534541   !y = 1946.55069451x2 - 7623.83657710x + 7519.46534541 R² = 0.5264 
+     &  7623.83657710 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 7519.46534541
           GRORT3  = GRORT2*EXP((JTRGRORT/1000)*
      &      (GDDFR/(TMAXGRO/SRADGRO)))                                                                                            
 
@@ -1265,27 +1318,35 @@ C-----------------------------------------------------------------------
           TMAXGRO = (SUMTMAXGRO - SUMTMAX)/(DAP9)
           SRADGRO = (SUMSRADGRO - SUMSRAD)/(DAP9)
           
+!         y = 0.42157206x2 - 1.70530517x + 1.79648701 R² = 0.4883
           JTRLAE    = 0.02279067 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -
-     &      0.09618739 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))  + 0.15232236     !y = 0.42157206x2 - 1.70530517x + 1.79648701 R² = 0.4883  
+     &      0.09618739 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))  + 0.15232236
           JTPLA     = JTPLA*EXP(JTRLAE*(GDDFR/(TMAXGRO/SRADGRO)))
           
+!         y = 200.57284063x2 - 774.01981366x + 804.12791119 R² = 0.4563
           JTRLDW    = 200.57284063 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -  
-     &      774.01981366 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 804.12791119      !y = 200.57284063x2 - 774.01981366x + 804.12791119 R² = 0.4563 
+     &      774.01981366 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 804.12791119
           JTLFWT = JTLFWT*EXP((JTRLDW/1000)*(GDDFR/(TMAXGRO/SRADGRO)))
 
+!         y = 204.37991743x2 - 788.67484148x + 816.44955507
+!             R² = 0.30922162
           JTRBWTDW  = 204.37991743 * (LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 - 
-     &      788.67484148 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 816.44955507  !y = 204.37991743x2 - 788.67484148x + 816.44955507 R² = 0.30922162 
+     &      788.67484148 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 816.44955507
           JTBASLFWT = JTBASLFWT*EXP((JTRBWTDW/1000)*
      &      (GDDFR/(TMAXGRO/SRADGRO)))                                                             
          
+!         y = 443.62453629x2 - 1745.81995161x + 1821.34841003
+!             R² = 0.28684196
           JTRSTMWT = 443.62453629*(LOG(GDDFR/(TMAXGRO/SRADGRO)))**2 -
-     & 1745.81995161 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 1821.34841003   !y = 443.62453629x2 - 1745.81995161x + 1821.34841003 R² = 0.28684196 
+     & 1745.81995161 * (LOG(GDDFR/(TMAXGRO/SRADGRO))) + 1821.34841003
           JTSTMWT   = JTSTMWT*EXP((JTRSTMWT/1000)*
      &    (GDDFR/(TMAXGRO/SRADGRO))) 
                
+!         y = -380.88231019x2 + 1533.01000755x - 1424.86934789
+!             R² = 0.32845892
           JTRGRORT = -380.88231019*(LOG(GDDFR/(TMAXGRO/SRADGRO)))**2+
      &     1533.01000755  * (LOG(GDDFR/(TMAXGRO/SRADGRO)))
-     &      - 1424.86934789   !y = -380.88231019x2 + 1533.01000755x - 1424.86934789 R² = 0.32845892 
+     &      - 1424.86934789
           GRORT4  = GRORT3*EXP((JTRGRORT/1000)*
      &     (GDDFR/(TMAXGRO/SRADGRO)))                                                                                         
 
@@ -1359,7 +1420,9 @@ C         G2 is genetic coefficient for potential eye number
 
 
 
-!CHP 10/14/2017          FLRWT  =  0.1*STMWT           ! FLRWT stands for the weight ofwhole inflorescence STMWT is stem weight.  Both are in gram/plant.
+!     FLRWT stands for the weight ofwhole inflorescence STMWT is stem
+!     weight.  Both are in gram/plant.
+!CHP 10/14/2017          FLRWT  =  0.1*STMWT
           SKWT   =  0.0
           GROSK  =  0.0
           PTF    =  1.0                 
@@ -1465,8 +1528,10 @@ C         G2 is genetic coefficient for potential eye number
 
              LAI     = AMAX1(JTLAI, LAI) 
 
-c         YIELD = FRTWT*10.0*FRUITS                         ! Smooth Cayenne yield 'only fruit weight'
-          YIELD = (FRTWT*10.0*FRUITS) + (CRWNWT*10.0*FRUITS) ! Only fruit but MD-2 yield is fruit + crown
+c         Smooth Cayenne yield 'only fruit weight'
+c         YIELD = FRTWT*10.0*FRUITS
+!         Only fruit but MD-2 yield is fruit + crown
+          YIELD = (FRTWT*10.0*FRUITS) + (CRWNWT*10.0*FRUITS)
 
 !-----------------------------------------------------------------------
         CASE (11) 
@@ -1502,14 +1567,16 @@ c         YIELD = FRTWT*10.0*FRUITS                         ! Smooth Cayenne yie
 
 ! PLAG (cm^2) is daily green leaf area growth     
 ! leaf area index (m2 leaf/m2 ground)
-! LFWT (g/plant) is green leaf weight which is assumed to be 53% of initial crown weight
+! LFWT (g/plant) is green leaf weight which is assumed to be 53% of
+!   initial crown weight
 ! RTWT (g/plant) is root weight
 ! STMWT is 115% of initial crown weight
 ! Basal white leaf weight is 66% of green leaf weight
 ! Inflorescence weight is set to 0.0
 ! STOVWT (g/plant) is stover weight
 ! GROSTM (g/plant/day) is daily stem growth
-! SENLA (cm2/plant) is area of leaf senesces due to stress on a given day
+! SENLA (cm2/plant) is area of leaf senesces due to stress on a given
+!   day
 ! SLAN (cm2/plant) is total normal leaf senescence since emergence.
 ! JTGRORT (g/plant/day) is daily root growth
 ! GROBSL (g/plant/day) is daily basal leaf growth
@@ -1530,13 +1597,16 @@ c         YIELD = FRTWT*10.0*FRUITS                         ! Smooth Cayenne yie
 !FBIOM  =  Record biomass at forcing
 !SUMP   =  SUMP is the total weight of biomass cumulated in Istage 4.
 !IDURP  =  Duration of stage 3 (days)
-!PLAMX  =  PLAMX (cm2/plant) is maximal green leaf area.  PLA is total green leaf area.
+!PLAMX  =  PLAMX (cm2/plant) is maximal green leaf area.  PLA is total
+!          green leaf area.
 ! PTF is plant top fraction in gram/plant.
 ! EYEWT (G/eye) is weight of the eye
 !FRUITS =  number of fruits=PLTPOP/m2*FRUITING%
 !YIELD = fruit dry weight yield (kg/ha)
-! TURFAC      !Soil water stress effect on expansion (0-1), 1 is no stress, 0 is full stress
-! PC          !Used to compute fraction of phyllochron interval occurring today      
+! TURFAC      !Soil water stress effect on expansion (0-1), 1 is no
+!              stress, 0 is full stress
+! PC          !Used to compute fraction of phyllochron interval
+!              occurring today
 ! JTLFWT    = Leaf green tissue (dry weight g/plant)
 ! JTBASLFWT = Leaf white tissue (dry weight g/plant)
 ! JTRLDW    = Relative leaf dry weight (mg/g) green tissue
