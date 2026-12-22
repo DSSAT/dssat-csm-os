@@ -9,8 +9,9 @@ C  03/28/1993  GH  Written
 C  05/28/1993  PWW Header revision and minor changes     
 C  09/23/2002  GH  Added Faba Bean
 C  09/05/2020  JVJ Stages inclusion for ALOHA2 Overview.    
+C  12/22/2026  TBF Added MODEL to select ALOHA or ALOHA2 stage names
 C-----------------------------------------------------------------------
-C  INPUT  : CROP
+C  INPUT  : CROP, MODEL
 C
 C  LOCAL  : I
 C
@@ -25,11 +26,12 @@ C
 C  HDLAY  :
 C=======================================================================
 
-      SUBROUTINE INSTGE (STNAME,CROP)
+      SUBROUTINE INSTGE (STNAME,CROP,MODEL)
 
       IMPLICIT     NONE
 
       CHARACTER*2  CROP
+      CHARACTER*8  MODEL
       CHARACTER*10 STNAME(20)
 
       INTEGER      I
@@ -159,6 +161,8 @@ C-----------------------------------------------------------------------
 
 !      ELSE IF (CROP .EQ. 'PI') THEN
       CASE ('PI')
+       IF (MODEL(1:5) .EQ. 'PIAL2') THEN
+!        ALOHA2-Pineapple
          STNAME( 1) = 'Foliar C1 '  !JVJ   Zero Stem is not a phenological stage, and it cannot be seen with the naked eye. The phyllotaxis of pineapple is 5/13
          STNAME( 2) = 'Foliar C2 '         !(leaves are produced around the axis of the stem, when 5 turns are completed, leaf number 13 is aligned with the first leaf.
          STNAME( 3) = 'Foliar C3 '         !In other words, a pineapple leaf cycle is fulfilled each time it is produce 13 leaves. 
@@ -179,6 +183,29 @@ C-----------------------------------------------------------------------
          STNAME(18) = 'PRUEBA4   '
          STNAME(19) = 'PRUEBA5   '
          STNAME(20) = 'Harvest   '
+       ELSE
+!        ALOHA-Pineapple
+         STNAME( 1) = 'Zero Stem '
+         STNAME( 2) = 'Forcing   '
+         STNAME( 3) = 'SCY       '
+         STNAME( 4) = 'Early Flwr'
+         STNAME( 5) = 'Fruit Harv'
+         STNAME( 6) = 'Maturity  '
+         STNAME( 7) = 'Planting  '
+         STNAME( 8) = 'Root Init '
+         STNAME( 9) = 'Leaf Emerg'
+         STNAME(10) = '          '
+         STNAME(11) = '          '
+         STNAME(12) = '          '
+         STNAME(13) = '          '
+         STNAME(14) = 'Start Sim '
+         STNAME(15) = 'End Sim   '
+         STNAME(16) = '          '
+         STNAME(17) = '          '
+         STNAME(18) = '          '
+         STNAME(19) = '          '
+         STNAME(20) = 'Harvest   '
+       ENDIF
 
 !       ELSE IF (CROP .EQ. 'SC') THEN
       CASE ('SC')

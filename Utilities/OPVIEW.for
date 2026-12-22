@@ -421,7 +421,7 @@ c OK - compromise - keep Simulated=-99 for physiological maturity     !
             IF (CONTROL % ErrCode == 0) THEN
               Length = LenString(CROPD)
               WRITE(NOUTDO,270)
-              IF(CROP == 'PI') THEN
+              IF(CONTROL % MODEL(1:5) == 'PIAL2') THEN
                 WRITE(NOUTDO,301) CROPD(1:Length), YIELD
               ELSE
                 WRITE(NOUTDO,300) CROPD(1:Length), YIELD
