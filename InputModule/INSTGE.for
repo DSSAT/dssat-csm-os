@@ -8,8 +8,10 @@ C
 C  03/28/1993  GH  Written 
 C  05/28/1993  PWW Header revision and minor changes     
 C  09/23/2002  GH  Added Faba Bean
+C  09/05/2020  JVJ Stages inclusion for ALOHA2 Overview.    
+C  12/22/2026  TBF Added MODEL to select ALOHA or ALOHA2 stage names
 C-----------------------------------------------------------------------
-C  INPUT  : CROP
+C  INPUT  : CROP, MODEL
 C
 C  LOCAL  : I
 C
@@ -24,11 +26,12 @@ C
 C  HDLAY  :
 C=======================================================================
 
-      SUBROUTINE INSTGE (STNAME,CROP)
+      SUBROUTINE INSTGE (STNAME,CROP,MODEL)
 
       IMPLICIT     NONE
 
       CHARACTER*2  CROP
+      CHARACTER*8  MODEL
       CHARACTER*10 STNAME(20)
 
       INTEGER      I
@@ -158,6 +161,30 @@ C-----------------------------------------------------------------------
 
 !      ELSE IF (CROP .EQ. 'PI') THEN
       CASE ('PI')
+       IF (MODEL(1:5) .EQ. 'PIAL2') THEN
+!        ALOHA2-Pineapple
+         STNAME( 1) = 'Foliar C1 '  !JVJ   Zero Stem is not a phenological stage, and it cannot be seen with the naked eye. The phyllotaxis of pineapple is 5/13
+         STNAME( 2) = 'Foliar C2 '         !(leaves are produced around the axis of the stem, when 5 turns are completed, leaf number 13 is aligned with the first leaf.
+         STNAME( 3) = 'Foliar C3 '         !In other words, a pineapple leaf cycle is fulfilled each time it is produce 13 leaves. 
+         STNAME( 4) = 'Forcing   '         !It is a date entered by the user.
+         STNAME( 5) = 'Open Heart'         !Calving is an important event for producers. But you can have different criteria to define the precise moment. I am writing an article where this will be well defined.
+         STNAME( 6) = 'EarlyAnthe'         !Idem
+         STNAME( 7) = 'LastAnthes'         !Idem
+         STNAME( 8) = 'PhMaturity'         !For MD-2 producers, physiological maturity is important because it defines the timing of degreening the fruit
+         STNAME( 9) = 'Fruit Harv'         !The concept of previous physiological maturity of the Aloha Pineapple model is very different, so the values have been modified.
+         STNAME(10) = 'PRUEBA1   '
+         STNAME(11) = 'Planting  '
+         STNAME(12) = 'Root Init '
+         STNAME(13) = 'Leaf Emerg'
+         STNAME(14) = 'Start Sim '
+         STNAME(15) = 'End Sim   '
+         STNAME(16) = 'PRUEBA2   '
+         STNAME(17) = 'PRUEBA3   '
+         STNAME(18) = 'PRUEBA4   '
+         STNAME(19) = 'PRUEBA5   '
+         STNAME(20) = 'Harvest   '
+       ELSE
+!        ALOHA-Pineapple
          STNAME( 1) = 'Zero Stem '
          STNAME( 2) = 'Forcing   '
          STNAME( 3) = 'SCY       '
@@ -178,6 +205,7 @@ C-----------------------------------------------------------------------
          STNAME(18) = '          '
          STNAME(19) = '          '
          STNAME(20) = 'Harvest   '
+       ENDIF
 
 !       ELSE IF (CROP .EQ. 'SC') THEN
       CASE ('SC')

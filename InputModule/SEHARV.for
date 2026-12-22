@@ -10,7 +10,7 @@ C  05/28/2000 PWW Header revision and minor changes
 C  06/09/2002 GH  Modified for Y2K   
 C-----------------------------------------------------------------------
 C  INPUT  : IHARI,HDLAY,HLATE,HPP,HRP,HSTG,HCOM,HSIZ,HDATE,HPC,CROP
-C           YEAR,NHAR
+C           YEAR,NHAR,MODEL
 C
 C  LOCAL  : LINE,MFHRV,ERRKEY,STNAME,HARMAN,I,NLOOP,MENU,DFHRV,YFHRV,IFHRV,
 C           JULIAN,HSTAGE,IDUMM,EFF,FLAG
@@ -28,7 +28,7 @@ C=======================================================================
 
       SUBROUTINE SEHARV (RNMODE,IHARI,HDLAY,HLATE,HPP,HRP,YEAR,
      &                   HSTG,HCOM,HSIZ,HDATE,HPC,CROP,NHAR,HBPC,
-     &                   YRPLT)
+     &                   YRPLT,MODEL)
 
       USE ModuleDefs
       IMPLICIT     NONE
@@ -40,6 +40,7 @@ C=======================================================================
       CHARACTER*3  MFHRV
       CHARACTER*5  HSTG(NAPPL),HCOM(NAPPL),HSIZ(NAPPL)
       CHARACTER*6  ERRKEY
+      CHARACTER*8  MODEL
       CHARACTER*10 STNAME(20)
       CHARACTER*25 HARMAN
 
@@ -53,7 +54,7 @@ C=======================================================================
 
       NLOOP  = 0
 
-      CALL INSTGE (STNAME,CROP)
+      CALL INSTGE (STNAME,CROP,MODEL)
       READ (HSTG(1)(4:5),'(I2)') HSTAGE
       IF (HSTAGE .LE. 0) THEN
         SELECT CASE (CROP)
