@@ -100,7 +100,7 @@ C=======================================================================
           CASE ('F')
             CALL PETPEN(
      &        CLOUDS, EORATIO, ET_ALB, SRAD, TAVG, TDEW,  !Input
-     &        TMAX, TMIN, VAPR, WINDSP, WINDHT, XHLAI,    !Input
+     &        TMAX, TMIN, VAPR, WINDSP, XHLAI,            !Input
      &        EO)                                         !Output
 !         ------------------------
           !ASCE Standardized Reference Evapotranspiration Equation
@@ -423,7 +423,7 @@ C  02/06/2003 KJB/CHP Added EORATIO as input from plant routines.
 C=======================================================================
       SUBROUTINE PETPEN(
      &    CLOUDS, EORATIO, MSALB, SRAD, TAVG, TDEW,       !Input
-     &    TMAX, TMIN, VAPR, WINDSP, WINDHT, XHLAI,        !Input
+     &    TMAX, TMIN, VAPR, WINDSP, XHLAI,                !Input
      &    EO)                                             !Output
 !-----------------------------------------------------------------------
       IMPLICIT NONE
@@ -447,7 +447,8 @@ C=======================================================================
 !      INTEGER THREEDAYCOUNT
 !      REAL    THREEDAYAVG(3)
 
-!     PARAMETER (WINDHT = 2.0)
+!     WINDSP is already converted to 2 m in WEATHR
+      PARAMETER (WINDHT = 2.0)
 C     PARAMETER (SHAIR = 1005.0)
       PARAMETER (SHAIR = 0.001005)  !changed for PenMon to MJ/kg/K
       PARAMETER (PATM = 101300.0)
